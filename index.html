@@ -3,1286 +3,1074 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Latihan CAT SKD - TWK, TIU, TKP</title>
+<title>Simulasi Latihan Soal CPNS SKD 2026</title>
 <style>
-  :root{
-    --blue:#1a5fb4; --blue-dark:#124684; --blue-light:#e8f0fe;
-    --green:#26a269; --red:#c01c28; --amber:#e5a50a;
-    --gray:#5e5c64; --bg:#f4f6fa; --card:#ffffff; --border:#d6dbe4;
-    --text:#1e1e1e;
+  :root {
+    --primary: #1a5fb4;
+    --primary-dark: #124a8f;
+    --primary-light: #e8f1fc;
+    --success: #2ec27e;
+    --danger: #e01b24;
+    --warning: #f5c211;
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --text: #1c1c1c;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --radius: 12px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.06);
   }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  body{
-    font-family:'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
-    background:var(--bg); color:var(--text); line-height:1.5;
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
   }
-  /* ============ HEADER ============ */
-  header{
-    background:linear-gradient(135deg,var(--blue),var(--blue-dark));
-    color:#fff; padding:12px 20px; display:flex; align-items:center;
-    justify-content:space-between; gap:12px; flex-wrap:wrap;
-    box-shadow:0 2px 8px rgba(0,0,0,.15); position:sticky; top:0; z-index:50;
+  /* Navbar */
+  .navbar {
+    background: var(--primary);
+    color: #fff;
+    padding: 0 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
   }
-  header .brand{display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.05rem;}
-  header .brand .logo{
-    width:34px; height:34px; background:#fff; color:var(--blue);
-    border-radius:8px; display:grid; place-items:center; font-weight:900; font-size:1rem;
+  .navbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
   }
-  .timer-box{
-    background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.35);
-    padding:8px 16px; border-radius:10px; font-weight:700; font-variant-numeric:tabular-nums;
-    font-size:1.1rem; letter-spacing:1px; display:flex; align-items:center; gap:8px;
+  .brand { font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+  .brand span { background: #fff; color: var(--primary); padding: 2px 6px; border-radius: 6px; font-size: .75rem; }
+  .nav-links { display: flex; gap: 4px; overflow-x: auto; }
+  .nav-links button {
+    background: transparent;
+    border: none;
+    color: #dbe7fb;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: .88rem;
+    white-space: nowrap;
+    transition: .2s;
   }
-  .timer-box.warning{background:var(--red); border-color:var(--red); animation:pulse 1s infinite;}
-  @keyframes pulse{50%{opacity:.65;}}
-  .timer-box .lbl{font-size:.7rem; font-weight:500; opacity:.9; display:block; line-height:1;}
+  .nav-links button:hover, .nav-links button.active {
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+  }
+  .hamburger { display: none; background: none; border: none; color: #fff; font-size: 1.4rem; cursor: pointer; }
 
-  /* ============ START SCREEN ============ */
-  .start-screen{
-    max-width:760px; margin:40px auto; background:var(--card); border-radius:16px;
-    padding:32px; box-shadow:0 4px 24px rgba(0,0,0,.08);
-  }
-  .start-screen h1{font-size:1.5rem; color:var(--blue-dark); margin-bottom:8px;}
-  .start-screen p.sub{color:var(--gray); margin-bottom:20px;}
-  .info-grid{
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-    gap:12px; margin:20px 0;
-  }
-  .info-card{
-    background:var(--blue-light); border-radius:10px; padding:14px; text-align:center;
-  }
-  .info-card .num{font-size:1.6rem; font-weight:800; color:var(--blue-dark);}
-  .info-card .lbl{font-size:.8rem; color:var(--gray);}
-  .rules{background:#fff8e6; border-left:4px solid var(--amber); padding:14px 16px; border-radius:8px; font-size:.9rem; margin:18px 0;}
-  .rules ul{margin-left:18px; margin-top:6px;}
-  .btn{
-    border:none; border-radius:10px; padding:12px 22px; font-size:.95rem; font-weight:600;
-    cursor:pointer; transition:.15s; font-family:inherit;
-  }
-  .btn-primary{background:var(--blue); color:#fff;}
-  .btn-primary:hover{background:var(--blue-dark);}
-  .btn-danger{background:var(--red); color:#fff;}
-  .btn-danger:hover{background:#9a1620;}
-  .btn-outline{background:#fff; color:var(--blue); border:1.5px solid var(--blue);}
-  .btn-outline:hover{background:var(--blue-light);}
-  .btn-ghost{background:#eef1f6; color:var(--gray);}
-  .btn-ghost:hover{background:#e2e6ee;}
-  .btn:disabled{opacity:.45; cursor:not-allowed;}
-  .btn-block{width:100%; padding:14px; font-size:1rem;}
+  /* Container */
+  .container { max-width: 1200px; margin: 0 auto; padding: 20px 16px 60px; }
 
-  /* ============ EXAM LAYOUT ============ */
-  .exam-wrap{display:none; max-width:1300px; margin:0 auto; padding:16px;}
-  .exam-wrap.active{display:block;}
-  .exam-grid{display:grid; grid-template-columns:1fr 290px; gap:16px;}
-  @media(max-width:900px){
-    .exam-grid{grid-template-columns:1fr;}
-    .nav-panel{order:-1;}
+  /* Cards */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    margin-bottom: 16px;
   }
+  .card h2 { font-size: 1.2rem; margin-bottom: 12px; }
+  .card h3 { font-size: 1rem; margin-bottom: 8px; }
+  .muted { color: var(--muted); font-size: .9rem; }
 
-  /* Question card */
-  .q-card{background:var(--card); border-radius:14px; box-shadow:0 2px 12px rgba(0,0,0,.06); overflow:hidden;}
-  .q-head{
-    background:var(--blue-light); padding:12px 20px; display:flex; justify-content:space-between;
-    align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid var(--border);
+  /* Buttons */
+  .btn {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+    text-align: center;
   }
-  .q-head .section-tag{
-    background:var(--blue); color:#fff; padding:4px 12px; border-radius:20px;
-    font-size:.78rem; font-weight:700; letter-spacing:.3px;
+  .btn:hover { background: var(--primary-dark); }
+  .btn.outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+  .btn.outline:hover { background: var(--primary-light); }
+  .btn.success { background: var(--success); }
+  .btn.success:hover { background: #259a63; }
+  .btn.danger { background: var(--danger); }
+  .btn.danger:hover { background: #b8161e; }
+  .btn.small { padding: 6px 12px; font-size: .82rem; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+  /* Dashboard grid */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
   }
-  .q-head .q-counter{font-size:.85rem; color:var(--gray); font-weight:600;}
-  .q-body{padding:22px 24px;}
-  .q-text{font-size:1.02rem; margin-bottom:20px; white-space:pre-wrap; line-height:1.65;}
-  .options{display:flex; flex-direction:column; gap:10px;}
-  .option{
-    display:flex; align-items:flex-start; gap:12px; padding:12px 16px;
-    border:1.5px solid var(--border); border-radius:10px; cursor:pointer;
-    transition:.12s; background:#fff;
+  .stat-box {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
   }
-  .option:hover{border-color:var(--blue); background:var(--blue-light);}
-  .option.selected{border-color:var(--blue); background:var(--blue-light); box-shadow:0 0 0 2px rgba(26,95,180,.15);}
-  .option .letter{
-    flex:0 0 28px; height:28px; border-radius:50%; background:#eef1f6; color:var(--gray);
-    display:grid; place-items:center; font-weight:700; font-size:.85rem;
+  .stat-box .num { font-size: 1.6rem; font-weight: 700; color: var(--primary); }
+  .stat-box .label { font-size: .82rem; color: var(--muted); margin-top: 4px; }
+
+  /* Menu grid */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
   }
-  .option.selected .letter{background:var(--blue); color:#fff;}
-  .option .opt-text{font-size:.95rem; padding-top:3px;}
-  .q-nav-buttons{
-    padding:14px 24px; border-top:1px solid var(--border); display:flex;
-    justify-content:space-between; gap:10px; flex-wrap:wrap;
+  .menu-item {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: .2s;
+    border: 2px solid transparent;
   }
+  .menu-item:hover { border-color: var(--primary); transform: translateY(-2px); }
+  .menu-item .icon { font-size: 1.8rem; margin-bottom: 8px; }
+  .menu-item h3 { font-size: 1rem; margin-bottom: 4px; }
+  .menu-item p { font-size: .82rem; color: var(--muted); }
+
+  /* Quiz layout */
+  .quiz-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+    position: sticky;
+    top: 56px;
+    z-index: 50;
+  }
+  .timer {
+    font-weight: 700;
+    font-size: 1.1rem;
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 6px 14px;
+    border-radius: 8px;
+  }
+  .timer.warning { background: #fde8e8; color: var(--danger); }
+  .quiz-body { display: grid; grid-template-columns: 1fr 280px; gap: 16px; }
+  @media (max-width: 860px) {
+    .quiz-body { grid-template-columns: 1fr; }
+    .quiz-nav-panel { order: -1; }
+  }
+  .question-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; }
+  .question-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 600;
+  }
+  .badge.twk { background: #e0f2fe; color: #0369a1; }
+  .badge.tiu { background: #fef3c7; color: #b45309; }
+  .badge.tkp { background: #dcfce7; color: #166534; }
+  .badge.easy { background: #dcfce7; color: #166534; }
+  .badge.medium { background: #fef3c7; color: #b45309; }
+  .badge.hard { background: #fee2e2; color: #b91c1c; }
+  .question-text { font-size: 1.02rem; margin: 14px 0 18px; white-space: pre-line; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .15s;
+    font-size: .95rem;
+  }
+  .option:hover { border-color: var(--primary); background: var(--primary-light); }
+  .option.selected { border-color: var(--primary); background: var(--primary-light); }
+  .option input { margin-top: 3px; accent-color: var(--primary); }
+  .option .letter { font-weight: 700; color: var(--primary); min-width: 20px; }
 
   /* Navigation panel */
-  .nav-panel{background:var(--card); border-radius:14px; padding:18px; box-shadow:0 2px 12px rgba(0,0,0,.06); height:fit-content; position:sticky; top:76px;}
-  .nav-panel h3{font-size:.9rem; color:var(--gray); margin-bottom:12px; text-transform:uppercase; letter-spacing:.5px;}
-  .nav-legend{display:flex; flex-wrap:wrap; gap:10px; font-size:.72rem; color:var(--gray); margin-bottom:14px;}
-  .nav-legend span{display:flex; align-items:center; gap:5px;}
-  .dot{width:14px; height:14px; border-radius:4px; display:inline-block; border:1.5px solid var(--border);}
-  .dot.answered{background:var(--green); border-color:var(--green);}
-  .dot.current{background:var(--blue); border-color:var(--blue);}
-  .dot.blank{background:#fff;}
-  .nav-section-title{font-size:.78rem; font-weight:700; color:var(--blue-dark); margin:12px 0 6px; padding-bottom:4px; border-bottom:1px solid var(--border);}
-  .nav-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:6px;}
-  .nav-btn{
-    aspect-ratio:1; border-radius:7px; border:1.5px solid var(--border); background:#fff;
-    font-size:.78rem; font-weight:600; cursor:pointer; color:var(--gray); transition:.1s;
+  .quiz-nav-panel { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; height: fit-content; position: sticky; top: 130px; }
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin: 12px 0;
+    max-height: 260px;
+    overflow-y: auto;
+    padding-right: 4px;
   }
-  .nav-btn:hover{border-color:var(--blue);}
-  .nav-btn.answered{background:var(--green); color:#fff; border-color:var(--green);}
-  .nav-btn.current{background:var(--blue); color:#fff; border-color:var(--blue); box-shadow:0 0 0 2px rgba(26,95,180,.3);}
-  .nav-btn.answered.current{background:var(--blue); border-color:var(--blue);}
-  .nav-summary{margin-top:16px; font-size:.8rem; color:var(--gray); background:#f4f6fa; padding:10px 12px; border-radius:8px;}
-  .nav-summary b{color:var(--text);}
+  .nav-num {
+    width: 100%;
+    aspect-ratio: 1;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    border-radius: 6px;
+    font-size: .78rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--muted);
+    transition: .15s;
+  }
+  .nav-num:hover { border-color: var(--primary); }
+  .nav-num.answered { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .nav-num.flagged { border-color: var(--warning); box-shadow: inset 0 0 0 2px var(--warning); }
+  .nav-num.current { outline: 2px solid var(--primary-dark); outline-offset: 1px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: .75rem; color: var(--muted); margin-top: 8px; }
+  .legend span { display: flex; align-items: center; gap: 4px; }
+  .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 
-  /* ============ MODAL ============ */
-  .modal-overlay{
-    display:none; position:fixed; inset:0; background:rgba(0,0,0,.5);
-    z-index:100; align-items:center; justify-content:center; padding:16px;
-  }
-  .modal-overlay.active{display:flex;}
-  .modal{
-    background:#fff; border-radius:14px; max-width:440px; width:100%; padding:24px;
-    box-shadow:0 8px 40px rgba(0,0,0,.25); text-align:center;
-  }
-  .modal .icon{font-size:2.4rem; margin-bottom:8px;}
-  .modal h2{font-size:1.2rem; margin-bottom:10px; color:var(--blue-dark);}
-  .modal p{font-size:.92rem; color:var(--gray); margin-bottom:20px;}
-  .modal .actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+  .quiz-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; justify-content: space-between; }
 
-  /* ============ RESULT ============ */
-  .result-wrap{display:none; max-width:900px; margin:24px auto; padding:0 16px 40px;}
-  .result-wrap.active{display:block;}
-  .result-card{background:#fff; border-radius:16px; padding:28px; box-shadow:0 4px 24px rgba(0,0,0,.08); margin-bottom:18px;}
-  .result-head{text-align:center; margin-bottom:24px;}
-  .result-head h1{font-size:1.4rem; color:var(--blue-dark); margin-bottom:6px;}
-  .result-head p{color:var(--gray); font-size:.9rem;}
-  .score-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:14px; margin:22px 0;}
-  .score-card{border-radius:12px; padding:18px; text-align:center; border:1.5px solid var(--border);}
-  .score-card .label{font-size:.8rem; color:var(--gray); margin-bottom:6px;}
-  .score-card .value{font-size:1.8rem; font-weight:800; color:var(--blue-dark);}
-  .score-card .detail{font-size:.75rem; color:var(--gray); margin-top:4px;}
-  .score-card.pass{border-color:var(--green); background:#eaf7ef;}
-  .score-card.fail{border-color:var(--red); background:#fdeaea;}
-  .score-card.total{background:var(--blue-light); border-color:var(--blue);}
-  .score-card.total .value{color:var(--blue);}
-  .review-controls{display:flex; gap:8px; flex-wrap:wrap; margin:16px 0;}
-  .review-controls .btn{padding:8px 16px; font-size:.85rem;}
-  .review-item{background:#fff; border:1.5px solid var(--border); border-radius:12px; padding:18px; margin-bottom:14px;}
-  .review-item.correct{border-left:5px solid var(--green);}
-  .review-item.wrong{border-left:5px solid var(--red);}
-  .review-item.tkp{border-left:5px solid var(--blue);}
-  .review-header{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;}
-  .review-header .tag{font-size:.75rem; font-weight:700; padding:3px 10px; border-radius:20px; background:var(--blue-light); color:var(--blue-dark);}
-  .review-header .status{font-size:.78rem; font-weight:700;}
-  .status.correct{color:var(--green);}
-  .status.wrong{color:var(--red);}
-  .status.tkp{color:var(--blue);}
-  .review-q{font-size:.95rem; margin-bottom:12px; white-space:pre-wrap;}
-  .review-opts{list-style:none; font-size:.88rem; display:flex; flex-direction:column; gap:6px; margin-bottom:12px;}
-  .review-opts li{padding:8px 12px; border-radius:8px; background:#f7f8fa;}
-  .review-opts li.user-pick{background:#e8f0fe; border:1px solid var(--blue); font-weight:600;}
-  .review-opts li.correct-pick{background:#eaf7ef; border:1px solid var(--green); font-weight:600;}
-  .review-opts li.both{background:#eaf7ef; border:1.5px solid var(--green); font-weight:700;}
-  .explanation{background:#fff8e6; border-left:4px solid var(--amber); padding:12px 14px; border-radius:8px; font-size:.88rem;}
-  .explanation b{color:var(--blue-dark);}
-  .filter-bar{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;}
-  .filter-bar button{
-    padding:7px 14px; border-radius:20px; border:1.5px solid var(--border); background:#fff;
-    font-size:.8rem; font-weight:600; cursor:pointer; color:var(--gray);
+  /* Result */
+  .score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 16px 0; }
+  .score-card { background: var(--primary-light); border-radius: 10px; padding: 14px; text-align: center; }
+  .score-card .val { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+  .score-card .lbl { font-size: .8rem; color: var(--muted); }
+  .progress-bar { height: 10px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .progress-bar > div { height: 100%; background: var(--primary); border-radius: 999px; }
+
+  .review-item { border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+  .review-item.correct { border-left: 4px solid var(--success); }
+  .review-item.wrong { border-left: 4px solid var(--danger); }
+  .review-item .q { font-weight: 600; margin-bottom: 8px; white-space: pre-line; }
+  .review-item .ans { font-size: .88rem; margin: 3px 0; }
+  .review-item .ans.correct-ans { color: var(--success); font-weight: 600; }
+  .review-item .ans.wrong-ans { color: var(--danger); font-weight: 600; }
+  .explanation { background: #f9fafb; border-radius: 8px; padding: 10px 12px; margin-top: 8px; font-size: .88rem; }
+
+  /* Bank soal */
+  .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .filter-row input, .filter-row select {
+    padding: 8px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: .9rem;
+    background: #fff;
   }
-  .filter-bar button.active{background:var(--blue); color:#fff; border-color:var(--blue);}
-  .hidden{display:none !important;}
-  footer{text-align:center; padding:18px; font-size:.78rem; color:var(--gray);}
+  .filter-row input { flex: 1; min-width: 180px; }
+  .bank-item { border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 10px; }
+  .bank-item .q { font-weight: 600; margin-bottom: 8px; white-space: pre-line; }
+  .bank-item .opts { font-size: .88rem; color: var(--muted); }
+  .bank-item .ans { margin-top: 8px; font-size: .88rem; color: var(--success); font-weight: 600; }
+
+  /* History */
+  .history-item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 10px; }
+  .history-item .date { font-size: .82rem; color: var(--muted); }
+  .history-item .score { font-weight: 700; color: var(--primary); }
+
+  /* Empty state */
+  .empty { text-align: center; padding: 40px 20px; color: var(--muted); }
+  .empty .icon { font-size: 2.5rem; margin-bottom: 8px; }
+
+  .hidden { display: none !important; }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    font-size: .8rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+
+  @media (max-width: 720px) {
+    .nav-links { display: none; position: absolute; top: 56px; left: 0; right: 0; background: var(--primary); flex-direction: column; padding: 8px; }
+    .nav-links.open { display: flex; }
+    .hamburger { display: block; }
+    .quiz-header { top: 56px; }
+  }
 </style>
 </head>
 <body>
 
-<!-- ================= START SCREEN ================= -->
-<div id="startScreen" class="start-screen">
-  <h1>Latihan CAT SKD — TWK, TIU, TKP</h1>
-  <p class="sub">Simulasi ujian berbasis komputer untuk persiapan Seleksi Kompetensi Dasar.</p>
-
-  <div class="info-grid">
-    <div class="info-card"><div class="num">30</div><div class="lbl">TWK</div></div>
-    <div class="info-card"><div class="num">35</div><div class="lbl">TIU</div></div>
-    <div class="info-card"><div class="num">45</div><div class="lbl">TKP</div></div>
-    <div class="info-card"><div class="num">110</div><div class="lbl">Total Soal</div></div>
-    <div class="info-card"><div class="num">100</div><div class="lbl">Menit</div></div>
-  </div>
-
-  <div class="rules">
-    <b>Ketentuan:</b>
-    <ul>
-      <li>Waktu pengerjaan <b>100 menit</b>. Timer berjalan otomatis setelah ujian dimulai.</li>
-      <li>Gunakan navigasi nomor untuk berpindah soal. Soal yang sudah dijawab ditandai warna hijau.</li>
-      <li>Jawaban dapat diubah sebelum ujian diakhiri.</li>
-      <li>Ujian akan <b>otomatis berakhir</b> saat waktu habis.</li>
-      <li>Skor: TWK &amp; TIU (benar +5, salah/kosong 0); TKP (poin 1–5 per soal).</li>
-      <li>Soal merupakan latihan orisinal berdasarkan pola materi SKD — bukan soal resmi/bocoran.</li>
-    </ul>
-  </div>
-
-  <button class="btn btn-primary btn-block" onclick="startExam()">Mulai Ujian</button>
-</div>
-
-<!-- ================= EXAM ================= -->
-<div id="examWrap" class="exam-wrap">
-  <div class="exam-grid">
-    <div class="q-card">
-      <div class="q-head">
-        <span class="section-tag" id="sectionTag">TWK</span>
-        <span class="q-counter" id="qCounter">Soal 1 dari 110</span>
-      </div>
-      <div class="q-body">
-        <div class="q-text" id="qText"></div>
-        <div class="options" id="optionsBox"></div>
-      </div>
-      <div class="q-nav-buttons">
-        <button class="btn btn-ghost" id="prevBtn" onclick="goPrev()">← Sebelumnya</button>
-        <button class="btn btn-danger" onclick="confirmFinish()">Akhiri Ujian</button>
-        <button class="btn btn-primary" id="nextBtn" onclick="goNext()">Berikutnya →</button>
-      </div>
-    </div>
-
-    <div class="nav-panel">
-      <h3>Navigasi Soal</h3>
-      <div class="nav-legend">
-        <span><i class="dot blank"></i>Belum</span>
-        <span><i class="dot answered"></i>Dijawab</span>
-        <span><i class="dot current"></i>Aktif</span>
-      </div>
-      <div id="navContainer"></div>
-      <div class="nav-summary">
-        Terjawab: <b id="answeredCount">0</b> / 110<br>
-        Sisa waktu: <b id="sisaWaktuNav">100:00</b>
-      </div>
+<nav class="navbar">
+  <div class="navbar-inner">
+    <div class="brand">📘 CPNS SKD 2026 <span>Simulasi</span></div>
+    <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <div class="nav-links" id="navLinks">
+      <button data-page="dashboard" class="active">Dashboard</button>
+      <button data-page="simulasi">Mulai Simulasi CAT</button>
+      <button data-page="latihan-twK">Latihan TWK</button>
+      <button data-page="latihan-tiu">Latihan TIU</button>
+      <button data-page="latihan-tkp">Latihan TKP</button>
+      <button data-page="bank">Bank Soal</button>
+      <button data-page="riwayat">Riwayat</button>
     </div>
   </div>
-</div>
+</nav>
 
-<!-- ================= MODAL KONFIRMASI ================= -->
-<div class="modal-overlay" id="confirmModal">
-  <div class="modal">
-    <div class="icon">⚠️</div>
-    <h2>Akhiri Ujian?</h2>
-    <p id="confirmText">Masih ada soal yang belum dijawab. Yakin ingin mengakhiri ujian sekarang?</p>
-    <div class="actions">
-      <button class="btn btn-ghost" onclick="closeConfirm()">Batal</button>
-      <button class="btn btn-danger" onclick="finishExam()">Ya, Akhiri</button>
-    </div>
-  </div>
-</div>
-
-<!-- ================= RESULT ================= -->
-<div id="resultWrap" class="result-wrap"></div>
+<div class="container" id="app"></div>
 
 <footer>
-  Latihan CAT SKD — Materi orisinal berpola SKD. Bukan soal resmi, bukan bocoran CPNS 2026.
+  © 2026 Simulasi Latihan Soal CPNS SKD — Platform latihan mandiri, bukan soal resmi/bocoran BKN.
 </footer>
 
 <script>
 /* ============================================================
-   BANK SOAL — 110 soal latihan orisinal
-   Struktur: {section:'TWK'|'TIU'|'TKP', q, options:[5], answer, explain}
-   - TWK/TIU: answer = index 0..4 (jawaban benar)
-   - TKP: answer = array 5 poin (1..5) untuk opsi A..E
+   BANK SOAL (Contoh latihan — silakan tambah sesuai kebutuhan)
+   Format: { id, kategori: 'TWK'|'TIU'|'TKP', materi, level: 'Mudah'|'Menengah'|'Sulit',
+             soal, opsi: [..], jawaban: index (0-4), pembahasan }
    ============================================================ */
-const BANK = [];
-function addQ(section, q, options, answer, explain){
-  BANK.push({section, q, options, answer, explain});
+const bankSoal = [
+  // ---------- TWK ----------
+  { id:'TWK1', kategori:'TWK', materi:'Pancasila', level:'Mudah',
+    soal:'Sila keempat Pancasila dilambangkan dengan gambar ...',
+    opsi:['Bintang','Rantai','Pohon Beringin','Kepala Banteng','Padi dan Kapas'],
+    jawaban:3,
+    pembahasan:'Sila keempat "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan" dilambangkan dengan kepala banteng.' },
+  { id:'TWK2', kategori:'TWK', materi:'UUD 1945', level:'Menengah',
+    soal:'Pasal 1 ayat (3) UUD NRI Tahun 1945 menyatakan bahwa Indonesia adalah negara ...',
+    opsi:['Kesatuan','Hukum','Demokrasi','Federal','Serikat'],
+    jawaban:1,
+    pembahasan:'Pasal 1 ayat (3) UUD NRI 1945: "Negara Indonesia adalah negara hukum."' },
+  { id:'TWK3', kategori:'TWK', materi:'NKRI', level:'Mudah',
+    soal:'Konsep wawasan nusantara menegaskan bahwa wilayah NKRI merupakan ...',
+    opsi:['Kesatuan wilayah, bangsa, dan negara','Kesatuan pulau terpisah','Wilayah laut terpisah dari darat','Kesatuan ekonomi saja','Kesatuan budaya saja'],
+    jawaban:0,
+    pembahasan:'Wawasan nusantara mencakup kesatuan wilayah, bangsa, dan negara sebagai satu kesatuan yang utuh.' },
+  { id:'TWK4', kategori:'TWK', materi:'Bhinneka Tunggal Ika', level:'Menengah',
+    soal:'Semboyan Bhinneka Tunggal Ika pertama kali ditulis dalam kitab ...',
+    opsi:['Negarakertagama','Sutasoma','Pararaton','Arjunawiwaha','Bharatayudha'],
+    jawaban:1,
+    pembahasan:'Bhinneka Tunggal Ika berasal dari kitab Sutasoma karya Mpu Tantular.' },
+  { id:'TWK5', kategori:'TWK', materi:'Integritas', level:'Sulit',
+    soal:'Seorang ASN menerima hadiah dari pihak yang sedang diurus layanannya. Sikap yang mencerminkan integritas adalah ...',
+    opsi:['Menerima karena sudah biasa','Menolak dengan tegas dan melaporkan jika perlu','Menerima lalu membagikan ke rekan','Diam saja','Menerima jika nilainya kecil'],
+    jawaban:1,
+    pembahasan:'Integritas berarti konsisten antara nilai, ucapan, dan tindakan; menolak gratifikasi dan melaporkan adalah bentuk integritas.' },
+  { id:'TWK6', kategori:'TWK', materi:'Bela Negara', level:'Menengah',
+    soal:'Dasar hukum bela negara diatur dalam UUD 1945 pasal ...',
+    opsi:['27 ayat (3)','28 ayat (1)','29 ayat (2)','30 ayat (1)','31 ayat (1)'],
+    jawaban:0,
+    pembahasan:'Pasal 27 ayat (3) UUD 1945: setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara.' },
+  { id:'TWK7', kategori:'TWK', materi:'Nasionalisme', level:'Sulit',
+    soal:'Paham nasionalisme yang berlebihan dan menganggap bangsa sendiri paling unggul disebut ...',
+    opsi:['Patriotisme','Chauvinisme','Kosmopolitanisme','Sukuisme','Etnosentrisme'],
+    jawaban:1,
+    pembahasan:'Chauvinisme adalah nasionalisme berlebihan yang merendahkan bangsa lain.' },
+  { id:'TWK8', kategori:'TWK', materi:'Pilar Kebangsaan', level:'Mudah',
+    soal:'Empat pilar kebangsaan Indonesia meliputi Pancasila, UUD 1945, NKRI, dan ...',
+    opsi:['Bhinneka Tunggal Ika','Sumpah Pemuda','Garuda Pancasila','Wawasan Nusantara','Ketahanan Nasional'],
+    jawaban:0,
+    pembahasan:'Empat pilar kebangsaan: Pancasila, UUD 1945, NKRI, dan Bhinneka Tunggal Ika.' },
+
+  // ---------- TIU ----------
+  { id:'TIU1', kategori:'TIU', materi:'Deret Angka', level:'Mudah',
+    soal:'2, 4, 8, 16, ...',
+    opsi:['20','24','32','30','28'],
+    jawaban:2,
+    pembahasan:'Setiap suku dikali 2. 16 × 2 = 32.' },
+  { id:'TIU2', kategori:'TIU', materi:'Analogi Kata', level:'Menengah',
+    soal:'DOKTER : STETOSKOP = PETANI : ...',
+    opsi:['Sawah','Cangkul','Padi','Pupuk','Traktor'],
+    jawaban:1,
+    pembahasan:'Dokter menggunakan stetoskop sebagai alat kerja; petani menggunakan cangkul sebagai alat kerja.' },
+  { id:'TIU3', kategori:'TIU', materi:'Silogisme', level:'Menengah',
+    soal:'Semua karyawan wajib hadir. Budi adalah karyawan. Maka ...',
+    opsi:['Budi wajib hadir','Budi tidak wajib hadir','Budi mungkin hadir','Budi boleh tidak hadir','Tidak dapat disimpulkan'],
+    jawaban:0,
+    pembahasan:'Silogisme kategoris: premis mayor + premis minor → Budi wajib hadir.' },
+  { id:'TIU4', kategori:'TIU', materi:'Aritmetika', level:'Mudah',
+    soal:'Jika 3x + 6 = 21, maka nilai x adalah ...',
+    opsi:['3','4','5','6','7'],
+    jawaban:2,
+    pembahasan:'3x = 21 − 6 = 15 → x = 5.' },
+  { id:'TIU5', kategori:'TIU', materi:'Perbandingan Kuantitatif', level:'Sulit',
+    soal:'Sebuah pekerjaan diselesaikan A dalam 6 hari dan B dalam 12 hari. Jika bekerja bersama, pekerjaan selesai dalam ...',
+    opsi:['3 hari','4 hari','5 hari','6 hari','8 hari'],
+    jawaban:1,
+    pembahasan:'1/6 + 1/12 = 2/12 + 1/12 = 3/12 = 1/4 → selesai 4 hari.' },
+  { id:'TIU6', kategori:'TIU', materi:'Penalaran Analitis', level:'Sulit',
+    soal:'Lima orang duduk berderet. A di paling kiri, C di sebelah kanan A, E di paling kanan. B tidak di sebelah E. Siapa yang duduk di tengah?',
+    opsi:['A','B','C','D','E'],
+    jawaban:2,
+    pembahasan:'Urutan: A–C–D–B–E (B tidak di sebelah E, sehingga D di tengah).' },
+  { id:'TIU7', kategori:'TIU', materi:'Kemampuan Verbal', level:'Mudah',
+    soal:'Sinonim dari kata "ANDAL" adalah ...',
+    opsi:['Lemah','Tangguh','Ragu','Cepat','Malas'],
+    jawaban:1,
+    pembahasan:'Andal berarti dapat dipercaya/tangguh.' },
+  { id:'TIU8', kategori:'TIU', materi:'Kemampuan Figural', level:'Menengah',
+    soal:'Pola gambar: persegi → segitiga → persegi → segitiga. Gambar berikutnya adalah ...',
+    opsi:['Persegi','Segitiga','Lingkaran','Belah ketupat','Trapesium'],
+    jawaban:0,
+    pembahasan:'Pola berselang-seling persegi–segitiga, sehingga berikutnya persegi.' },
+
+  // ---------- TKP ----------
+  { id:'TKP1', kategori:'TKP', materi:'Pelayanan Publik', level:'Mudah',
+    soal:'Seorang warga mengeluh karena berkasnya belum selesai. Sikap Anda sebagai petugas ...',
+    opsi:['Menyuruhnya menunggu tanpa penjelasan','Meminta maaf dan menjelaskan prosesnya dengan jelas','Mengabaikan karena bukan tugas Anda','Menyalahkan rekan kerja','Menyuruh datang besok tanpa solusi'],
+    jawaban:1,
+    pembahasan:'Pelayanan publik yang baik mengedepankan empati, komunikasi jelas, dan solusi.' },
+  { id:'TKP2', kategori:'TKP', materi:'Kerja Sama', level:'Menengah',
+    soal:'Tim Anda kesulitan menyelesaikan proyek karena pembagian tugas tidak merata. Tindakan Anda ...',
+    opsi:['Mengerjakan semua sendiri','Diam dan menunggu instruksi','Mengusulkan rapat evaluasi pembagian tugas','Menyalahkan anggota lain','Mengundurkan diri dari tim'],
+    jawaban:2,
+    pembahasan:'Kerja sama yang baik melibatkan komunikasi untuk evaluasi dan perbaikan bersama.' },
+  { id:'TKP3', kategori:'TKP', materi:'Integritas', level:'Sulit',
+    soal:'Anda menemukan kelebihan uang tunai di meja kasir kantor. Sikap Anda ...',
+    opsi:['Mengambil sebagai milik','Melaporkan ke atasan dan mencatatnya','Diam saja','Membagi dengan rekan','Menyimpan sementara tanpa lapor'],
+    jawaban:1,
+    pembahasan:'Integritas berarti jujur dan melaporkan temuan sesuai prosedur.' },
+  { id:'TKP4', kategori:'TKP', materi:'Adaptasi', level:'Menengah',
+    soal:'Anda dipindahkan ke unit kerja dengan sistem baru yang belum Anda pahami. Sikap Anda ...',
+    opsi:['Menolak tugas','Mempelajari sistem baru dan bertanya kepada rekan','Bekerja seperti biasa tanpa menyesuaikan','Mengeluh kepada atasan','Menunda pekerjaan'],
+    jawaban:1,
+    pembahasan:'Adaptasi ditunjukkan dengan kemauan belajar dan menyesuaikan diri.' },
+  { id:'TKP5', kategori:'TKP', materi:'Teknologi Informasi', level:'Mudah',
+    soal:'Kantor Anda menerapkan aplikasi baru untuk pelayanan. Sikap Anda ...',
+    opsi:['Menghindari penggunaan','Mempelajari aplikasi agar pekerjaan lebih efektif','Meminta rekan mengerjakan','Menggunakan cara lama saja','Mengeluh karena sulit'],
+    jawaban:1,
+    pembahasan:'Pemanfaatan teknologi informasi mendukung efektivitas kerja.' },
+  { id:'TKP6', kategori:'TKP', materi:'Profesionalisme', level:'Sulit',
+    soal:'Atasan memberi tugas mendesak di luar jam kerja. Sikap Anda ...',
+    opsi:['Menolak karena di luar jam kerja','Menerima dan menyelesaikan sesuai kemampuan serta komunikasi','Menerima tetapi tidak mengerjakan','Meminta tambahan waktu tanpa alasan','Menyuruh orang lain'],
+    jawaban:1,
+    pembahasan:'Profesionalisme: tanggung jawab dan komunikasi yang baik.' },
+  { id:'TKP7', kategori:'TKP', materi:'Jejaring Kerja', level:'Menengah',
+    soal:'Anda membutuhkan data dari instansi lain untuk pekerjaan Anda. Tindakan Anda ...',
+    opsi:['Menunggu data datang sendiri','Menghubungi instansi terkait secara resmi dan membangun komunikasi','Meminta rekan yang punya kenalan','Menggunakan data lama','Membatalkan pekerjaan'],
+    jawaban:1,
+    pembahasan:'Jejaring kerja dibangun melalui komunikasi resmi dan kolaborasi.' },
+  { id:'TKP8', kategori:'TKP', materi:'Pengambilan Keputusan', level:'Sulit',
+    soal:'Dalam rapat, terjadi perdebatan sengit antara dua pihak. Sebagai pemimpin rapat, Anda ...',
+    opsi:['Memihak salah satu','Mendengarkan semua pendapat dan mengarahkan pada solusi bersama','Menghentikan rapat','Membiarkan sampai selesai sendiri','Menunda keputusan tanpa alasan'],
+    jawaban:1,
+    pembahasan:'Pengambilan keputusan yang baik berdasarkan musyawarah dan data.' }
+];
+
+/* ============================================================
+   STATE & UTIL
+   ============================================================ */
+const state = {
+  page: 'dashboard',
+  simulasi: null,       // { questions, answers, flagged, current, startTime, duration, timerId }
+  latihan: null,        // { questions, current, answers }
+  history: JSON.parse(localStorage.getItem('cpns_history') || '[]')
+};
+
+const $ = (sel, root=document) => root.querySelector(sel);
+const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+function formatTime(sec) {
+  const m = Math.floor(sec/60), s = sec%60;
+  return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
 }
-
-/* ---------------- TWK (30 soal) ---------------- */
-addQ('TWK',
-"Sila pertama Pancasila, 'Ketuhanan yang Maha Esa', mengandung nilai bahwa bangsa Indonesia mengakui adanya Tuhan. Sikap yang paling tepat mencerminkan sila ini dalam kehidupan bernegara adalah...",
-["Menjadikan agama mayoritas sebagai dasar hukum negara","Menghormati kebebasan beragama dan tidak memaksakan keyakinan kepada orang lain","Melarang kegiatan keagamaan di ruang publik","Mewajibkan semua warga memeluk agama yang sama","Menyerahkan seluruh urusan negara kepada tokoh agama"],
-1,
-"Sila pertama menegaskan pengakuan terhadap Tuhan sekaligus menjamin kebebasan beragama. Negara melindungi setiap warga untuk beribadah sesuai keyakinannya tanpa memaksakan atau mendiskriminasi.");
-
-addQ('TWK',
-"Pancasila sebagai dasar negara memiliki kedudukan sebagai sumber dari segala sumber hukum. Makna pernyataan tersebut adalah...",
-["Semua peraturan harus identik dengan teks Pancasila","Pancasila menjadi rujukan nilai dalam pembentukan dan penafsiran hukum","Hukum internasional tidak berlaku di Indonesia","Pancasila hanya berlaku bagi pejabat negara","Undang-Undang tidak boleh mengatur hal di luar Pancasila"],
-1,
-"Pancasila sebagai sumber segala sumber hukum berarti setiap peraturan perundang-undangan harus bersumber pada nilai-nilai Pancasila dan tidak bertentangan dengannya, bukan berarti harus identik teks.");
-
-addQ('TWK',
-"Peristiwa Sumpah Pemuda 28 Oktober 1928 memiliki makna strategis bagi perjalanan bangsa. Nilai utama yang dapat diteladani generasi muda saat ini adalah...",
-["Semangat primordialisme kedaerahan","Persatuan dalam keberagaman dan pengakuan terhadap satu tanah air, bangsa, serta bahasa","Penolakan terhadap budaya asing secara total","Pengutamaan kepentingan golongan di atas bangsa","Penggunaan kekuatan fisik dalam perjuangan"],
-1,
-"Sumpah Pemuda menegaskan ikrar satu tanah air, satu bangsa, dan menjunjung bahasa persatuan. Nilainya adalah persatuan dalam keberagaman, bukan primordialisme atau penolakan total terhadap luar.");
-
-addQ('TWK',
-"Bhinneka Tunggal Ika berarti 'berbeda-beda tetapi tetap satu'. Penerapan nilai ini dalam kehidupan bermasyarakat yang majemuk paling tepat diwujudkan dengan...",
-["Menyeragamkan budaya seluruh daerah agar seragam","Menghormati perbedaan suku, agama, dan budaya sambil menjaga kerukunan bersama","Mengutamakan budaya daerah sendiri","Membatasi interaksi antarbudaya","Menghapus tradisi daerah yang berbeda"],
-1,
-"Bhinneka Tunggal Ika menekankan penghormatan terhadap perbedaan dalam kerangka persatuan. Sikap yang tepat adalah menghormati kemajemukan dan menjaga kerukunan.");
-
-addQ('TWK',
-"UUD NRI Tahun 1945 mengalami amendemen pada periode 1999–2002. Salah satu tujuan amendemen tersebut adalah...",
-["Menambah masa jabatan presiden","Memperkuat sistem checks and balances serta membatasi kekuasaan","Menghapus keberadaan MPR","Mengubah bentuk negara menjadi serikat","Menyederhanakan lembaga negara menjadi satu"],
-1,
-"Amendemen UUD 1945 bertujuan antara lain membatasi kekuasaan, memperkuat check and balances, dan memperluas jaminan hak asasi manusia.");
-
-addQ('TWK',
-"Pasal 1 ayat (3) UUD NRI 1945 menyatakan Indonesia adalah negara hukum. Konsekuensi logis dari prinsip ini adalah...",
-["Presiden dapat bertindak tanpa dasar hukum","Semua orang setara di hadapan hukum dan pemerintahan harus berdasarkan hukum","Hukum hanya berlaku bagi rakyat biasa","Keputusan pengadilan tidak dapat diganggu gugat","Pejabat negara kebal terhadap hukum"],
-1,
-"Negara hukum berarti kekuasaan dijalankan berdasarkan hukum, adanya kesetaraan di hadapan hukum, dan perlindungan hak asasi. Tidak ada yang kebal hukum.");
-
-addQ('TWK',
-"Gotong royong merupakan ciri khas masyarakat Indonesia. Dalam konteks pemerintahan, nilai gotong royong paling relevan diterapkan melalui...",
-["Pemusatan seluruh kebijakan di tangan pemerintah pusat","Partisipasi masyarakat dalam pembangunan dan pengambilan keputusan publik","Penyerahan seluruh urusan kepada swasta","Pemberian bantuan tanpa melibatkan warga","Penghapusan musyawarah"],
-1,
-"Gotong royong dalam pemerintahan diwujudkan lewat partisipasi masyarakat, musyawarah, dan kolaborasi antara pemerintah dan warga dalam pembangunan.");
-
-addQ('TWK',
-"Kongres Pemuda II yang melahirkan Sumpah Pemuda diprakarsai oleh organisasi kepemudaan. Semangat yang mendasarinya adalah...",
-["Kepentingan politik praktis masing-masing organisasi","Persatuan bangsa di atas kepentingan golongan","Penolakan terhadap bahasa Melayu","Dominasi satu organisasi pemuda","Keinginan menggulingkan pemerintah kolonial dengan senjata"],
-1,
-"Kongres Pemuda II menempatkan persatuan bangsa di atas kepentingan golongan dan organisasi, dengan tujuan bersama mempersatukan pemuda Indonesia.");
-
-addQ('TWK',
-"Nilai 'musyawarah untuk mufakat' dalam sila keempat Pancasila menekankan bahwa keputusan bersama sebaiknya...",
-["Diambil berdasarkan suara mayoritas semata tanpa diskusi","Ditempuh melalui pembahasan bersama hingga mencapai kesepakatan","Diserahkan kepada pemimpin tertinggi","Diambil melalui pemungutan suara tertutup","Ditunda jika ada perbedaan pendapat"],
-1,
-"Musyawarah untuk mufakat menekankan pembahasan bersama secara kekeluargaan untuk mencapai kesepakatan, bukan semata suara mayoritas atau keputusan sepihak.");
-
-addQ('TWK',
-"Keadilan sosial bagi seluruh rakyat Indonesia (sila kelima) mengandung cita-cita...",
-["Pemerataan kesejahteraan dan kesempatan bagi seluruh warga negara","Pemberian keistimewaan kepada kelompok tertentu","Pembagian kekayaan yang sama rata tanpa melihat usaha","Penghapusan hak milik pribadi","Pemusatan ekonomi pada satu golongan"],
-0,
-"Sila kelima menghendaki keadilan dan pemerataan kesejahteraan serta kesempatan bagi seluruh rakyat, bukan keseragaman hasil tanpa usaha atau keistimewaan kelompok.");
-
-addQ('TWK',
-"Pembukaan UUD NRI 1945 alinea keempat memuat tujuan negara. Salah satu tujuan tersebut adalah...",
-["Menjajah bangsa lain","Melindungi segenap bangsa Indonesia dan seluruh tumpah darah Indonesia","Mengutamakan golongan tertentu","Menghapus keberagaman budaya","Menjadikan Indonesia negara adidaya militer"],
-1,
-"Alinea keempat Pembukaan UUD memuat tujuan negara: melindungi segenap bangsa dan tumpah darah, memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, dan ikut melaksanakan ketertiban dunia.");
-
-addQ('TWK',
-"Bhineka Tunggal Ika dalam lambang negara Garuda Pancasila menunjukkan bahwa...",
-["Indonesia hanya memiliki satu budaya","Keberagaman adalah kekayaan yang tetap dalam ikatan kesatuan","Perbedaan harus dihilangkan","Setiap daerah berhak memisahkan diri","Budaya asing tidak boleh masuk"],
-1,
-"Semboyan Bhinneka Tunggal Ika menegaskan keberagaman suku, agama, ras, dan budaya sebagai kekayaan yang dipersatukan dalam NKRI.");
-
-addQ('TWK',
-"Semangat nasionalisme yang tepat pada era globalisasi diwujudkan dengan...",
-["Menutup diri dari pergaulan internasional","Mencintai produk dalam negeri sambil tetap terbuka dan kompetitif","Menolak seluruh budaya asing","Menganggap bangsa lain lebih rendah","Mengutamakan kepentingan pribadi"],
-1,
-"Nasionalisme di era global tidak berarti menutup diri, melainkan bangga dan mencintai produk serta budaya sendiri sambil tetap terbuka, selektif, dan kompetitif secara global.");
-
-addQ('TWK',
-"Perubahan sila pertama rumusan Pancasila dalam Piagam Jakarta menjadi 'Ketuhanan yang Maha Esa' menunjukkan sikap para pendiri bangsa yang...",
-["Mengutamakan kepentingan golongan","Mengutamakan persatuan dan kepentingan bangsa di atas kepentingan kelompok","Menolak keberadaan agama","Mengabaikan aspirasi daerah","Mementingkan kepentingan pribadi"],
-1,
-"Perubahan tersebut merupakan wujud kebesaran jiwa pendiri bangsa yang mengutamakan persatuan dan kepentingan bangsa di atas kepentingan golongan demi keutuhan NKRI.");
-
-addQ('TWK',
-"Pasal 27 ayat (3) UUD NRI 1945 menyatakan setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara. Wujud nyata kewajiban ini bagi pelajar adalah...",
-["Mengikuti wajib militer","Belajar dengan tekun dan menjaga persatuan serta keamanan lingkungan","Menolak kegiatan gotong royong","Mengabaikan aturan sekolah","Menghindari kegiatan sosial"],
-1,
-"Bela negara tidak selalu berarti militer. Bagi pelajar, wujudnya antara lain belajar tekun, menjaga persatuan, dan berkontribusi menjaga keamanan serta ketertiban lingkungan.");
-
-addQ('TWK',
-"Prinsip otonomi daerah dalam kerangka NKRI bertujuan untuk...",
-["Memisahkan diri dari negara kesatuan","Mempercepat pelayanan dan pembangunan sesuai potensi daerah","Melemahkan pemerintah pusat","Menghapus koordinasi antardaerah","Memberi kekuasaan tanpa batas kepada daerah"],
-1,
-"Otonomi daerah bertujuan mempercepat pelayanan publik dan pembangunan sesuai potensi serta kebutuhan daerah, tetap dalam kerangka NKRI dan dengan koordinasi pusat-daerah.");
-
-addQ('TWK',
-"Nilai dasar ASN 'Berorientasi Pelayanan' mengandung makna bahwa ASN harus...",
-["Melayani hanya jika ada imbalan","Memahami dan memenuhi kebutuhan masyarakat serta melakukan perbaikan berkelanjutan","Menunggu masyarakat datang tanpa inisiatif","Mengutamakan kepentingan pribadi","Melayani berdasarkan kedekatan pribadi"],
-1,
-"Berorientasi pelayanan berarti ASN memahami dan memenuhi kebutuhan masyarakat, ramah, cekatan, solutif, dan terus melakukan perbaikan layanan.");
-
-addQ('TWK',
-"Sejarah pergerakan nasional ditandai berdirinya Budi Utomo pada 1908. Makna penting berdirinya organisasi ini adalah...",
-["Awal kebangkitan nasional melalui organisasi modern","Berakhirnya perlawanan bersenjata","Awal penjajahan Belanda","Terbentuknya negara Indonesia","Lahirnya partai politik pertama"],
-0,
-"Budi Utomo (1908) dianggap sebagai tonggak awal kebangkitan nasional karena merupakan organisasi modern pertama yang menandai perjuangan melalui organisasi, pendidikan, dan kesadaran kebangsaan.");
-
-addQ('TWK',
-"Dalam konteks persatuan bangsa, sikap primordialisme yang berlebihan dapat menimbulkan...",
-["Semangat gotong royong","Potensi disintegrasi dan konflik antarkelompok","Persatuan yang kuat","Keadilan sosial","Kemajuan teknologi"],
-1,
-"Primordialisme berlebihan yang mengutamakan ikatan suku, agama, atau daerah di atas kepentingan bangsa dapat memicu konflik dan disintegrasi.");
-
-addQ('TWK',
-"Pancasila sebagai ideologi terbuka memiliki ciri bahwa...",
-["Nilainya dapat diubah sesuai kepentingan penguasa","Nilai dasarnya tetap, namun penjabarannya dapat menyesuaikan zaman","Hanya berlaku pada masa tertentu","Tidak dapat ditafsirkan ulang","Harus dipahami secara harfiah semata"],
-1,
-"Ideologi terbuka memiliki nilai dasar yang tetap (tidak berubah) namun nilai instrumental dan praktisnya dapat dikembangkan sesuai perkembangan zaman.");
-
-addQ('TWK',
-"Lembaga negara yang berwenang menguji undang-undang terhadap UUD NRI 1945 adalah...",
-["Mahkamah Agung","Mahkamah Konstitusi","Komisi Yudisial","Dewan Perwakilan Rakyat","Presiden"],
-1,
-"Mahkamah Konstitusi (MK) berwenang menguji undang-undang terhadap UUD (judicial review), sedangkan MA menguji peraturan di bawah undang-undang terhadap undang-undang.");
-
-addQ('TWK',
-"Makna persatuan Indonesia dalam sila ketiga Pancasila pada masa kini antara lain diwujudkan dengan...",
-["Mengutamakan kepentingan daerah masing-masing","Menjaga kerukunan dan menolak segala bentuk provokasi yang memecah belah","Menolak keberagaman","Membangun tembok pemisah antardaerah","Menghindari interaksi antarsuku"],
-1,
-"Sila ketiga menuntut warga menjaga persatuan, kerukunan, dan menolak provokasi atau tindakan yang memecah belah bangsa.");
-
-addQ('TWK',
-"Etika pemerintahan yang baik menuntut pejabat publik untuk...",
-["Menggunakan jabatan demi keuntungan pribadi","Akuntabel, transparan, dan melayani kepentingan publik","Menutup informasi kepada masyarakat","Mengutamakan kelompok pendukung","Menghindari pertanggungjawaban"],
-1,
-"Pemerintahan yang baik (good governance) menuntut akuntabilitas, transparansi, responsivitas, dan orientasi pada kepentingan publik, bukan kepentingan pribadi atau golongan.");
-
-addQ('TWK',
-"Gerakan Reformasi 1998 membawa perubahan besar bagi ketatanegaraan Indonesia. Salah satu tuntutannya adalah...",
-["Memperkuat kekuasaan presiden","Memberantas korupsi, kolusi, dan nepotisme (KKN)","Mengembalikan dwifungsi ABRI","Menghapus kebebasan pers","Memperpanjang masa jabatan presiden"],
-1,
-"Tuntutan Reformasi 1998 antara lain pemberantasan KKN, amendemen UUD, penghapusan dwifungsi ABRI, otonomi daerah, dan kebebasan pers.");
-
-addQ('TWK',
-"Semangat kebangsaan yang tercermin dalam peristiwa Rengasdengklok adalah...",
-["Keinginan golongan tua untuk segera memproklamasikan kemerdekaan tanpa perbedaan pendapat","Mendahulukan kepentingan bangsa dan mendesak proklamasi agar tidak dipengaruhi pihak asing","Penolakan terhadap kemerdekaan","Persaingan antargolongan untuk merebut kekuasaan","Keinginan mempertahankan penjajahan"],
-1,
-"Peristiwa Rengasdengklok menunjukkan semangat golongan muda mendesak proklamasi segera agar tidak dipengaruhi atau dimanfaatkan pihak asing, demi kepentingan bangsa.");
-
-addQ('TWK',
-"Indonesia menganut sistem pemerintahan presidensial. Salah satu cirinya adalah...",
-["Presiden bertanggung jawab kepada DPR","Presiden dan wakil presiden dipilih langsung oleh rakyat dan tidak bertanggung jawab kepada DPR","Kepala negara dijabat perdana menteri","Presiden dapat dijatuhkan DPR kapan saja tanpa mekanisme","Kabinet dipimpin perdana menteri"],
-1,
-"Dalam sistem presidensial, presiden adalah kepala negara sekaligus kepala pemerintahan, dipilih langsung oleh rakyat, dan tidak bertanggung jawab kepada DPR.");
-
-addQ('TWK',
-"Nilai-nilai luhur bangsa yang perlu dilestarikan untuk memperkuat identitas nasional antara lain...",
-["Individualisme dan materialisme","Gotong royong, musyawarah, dan kekeluargaan","Persaingan bebas tanpa aturan","Primordialisme sempit","Budaya konsumtif"],
-1,
-"Gotong royong, musyawarah, dan kekeluargaan adalah nilai luhur bangsa yang memperkuat identitas dan kohesi sosial Indonesia.");
-
-addQ('TWK',
-"Kebebasan berpendapat dijamin oleh UUD NRI 1945, namun pelaksanaannya harus...",
-["Tanpa batas sama sekali","Dilakukan secara bertanggung jawab dengan menghormati hak dan kepentingan orang lain serta ketertiban umum","Hanya boleh dilakukan oleh pejabat","Dilakukan dengan menyebarkan berita bohong","Dilakukan dengan mengabaikan hukum"],
-1,
-"Kebebasan berpendapat dijamin, tetapi harus dilaksanakan secara bertanggung jawab dengan menghormati hak orang lain, ketertiban umum, dan tidak melanggar hukum.");
-
-addQ('TWK',
-"Semboyan 'Bhinneka Tunggal Ika' pertama kali tertulis dalam kitab...",
-["Negarakertagama","Sutasoma karya Mpu Tantular","Pararaton","Babad Tanah Jawi","Arjuna Wiwaha"],
-1,
-"Ungkapan 'Bhinneka Tunggal Ika' berasal dari Kitab Sutasoma karya Mpu Tantular pada masa Kerajaan Majapahit.");
-
-/* ---------------- TIU (35 soal) ---------------- */
-addQ('TIU',
-"Semua guru adalah pendidik. Beberapa pendidik adalah penulis. Kesimpulan yang paling tepat adalah...",
-["Semua penulis adalah guru","Beberapa guru mungkin adalah penulis","Semua pendidik adalah guru","Tidak ada guru yang menjadi penulis","Semua penulis adalah pendidik"],
-1,
-"Karena semua guru adalah pendidik, dan beberapa pendidik adalah penulis, maka mungkin ada guru yang juga penulis. Kesimpulan pasti: beberapa guru mungkin penulis (kemungkinan, bukan kepastian).");
-
-addQ('TIU',
-"Jika 5 mesin dapat memproduksi 5.000 unit dalam 4 jam, berapa unit yang dapat diproduksi 8 mesin dalam 6 jam dengan laju yang sama?",
-["8.000","10.000","12.000","15.000","16.000"],
-2,
-"Laju 1 mesin = 5000/(5×4) = 250 unit/jam. 8 mesin × 6 jam × 250 = 12.000 unit.");
-
-addQ('TIU',
-"Deret: 3, 6, 11, 18, 27, ... Bilangan berikutnya adalah...",
-["36","38","40","42","44"],
-1,
-"Selisih bertambah 2: +3, +5, +7, +9, +11. 27 + 11 = 38.");
-
-addQ('TIU',
-"Jika A = 12, B = 15, dan C = 20, maka nilai (A × B) / C adalah...",
-["6","8","9","10","12"],
-2,
-"(12 × 15) / 20 = 180/20 = 9.");
-
-addQ('TIU',
-"Negasi dari pernyataan 'Semua siswa hadir' adalah...",
-["Semua siswa tidak hadir","Tidak ada siswa yang hadir","Ada siswa yang tidak hadir","Sebagian siswa hadir","Semua siswa terlambat"],
-2,
-"Negasi 'semua A adalah B' adalah 'ada A yang bukan B'. Jadi negasinya: ada siswa yang tidak hadir.");
-
-addQ('TIU',
-"Sebuah pekerjaan dapat diselesaikan A dalam 12 hari dan B dalam 6 hari. Jika mereka bekerja bersama, pekerjaan selesai dalam...",
-["3 hari","4 hari","5 hari","6 hari","8 hari"],
-1,
-"Laju A = 1/12, B = 1/6 = 2/12. Bersama = 3/12 = 1/4 per hari. Selesai dalam 4 hari.");
-
-addQ('TIU',
-"Deret huruf: B, D, G, K, P, ... Huruf berikutnya adalah...",
-["T","U","V","W","X"],
-2,
-"Posisi: B=2, D=4, G=7, K=11, P=16. Selisih +2, +3, +4, +5, berikutnya +6 → 16+6=22 = V.");
-
-addQ('TIU',
-"Jika x = 3y dan y = 2z, dengan z = 5, maka nilai x adalah...",
-["15","20","25","30","35"],
-3,
-"y = 2×5 = 10, x = 3×10 = 30.");
-
-addQ('TIU',
-"Sebuah mobil menempuh 240 km dalam 3 jam. Kecepatan rata-ratanya adalah...",
-["60 km/jam","70 km/jam","80 km/jam","90 km/jam","100 km/jam"],
-2,
-"Kecepatan = jarak/waktu = 240/3 = 80 km/jam.");
-
-addQ('TIU',
-"Pernyataan: 'Jika hujan, maka jalan basah.' Kontraposisi dari pernyataan tersebut adalah...",
-["Jika jalan basah, maka hujan","Jika tidak hujan, maka jalan tidak basah","Jika jalan tidak basah, maka tidak hujan","Hujan dan jalan basah","Tidak hujan dan jalan basah"],
-2,
-"Kontraposisi dari p→q adalah ¬q→¬p. Jadi: jika jalan tidak basah, maka tidak hujan.");
-
-addQ('TIU',
-"Rata-rata 5 bilangan adalah 20. Jika satu bilangan dihapus, rata-ratanya menjadi 22. Bilangan yang dihapus adalah...",
-["10","12","14","16","18"],
-1,
-"Jumlah awal = 5×20 = 100. Setelah dihapus, 4 bilangan jumlahnya 4×22 = 88. Bilangan dihapus = 100−88 = 12.");
-
-addQ('TIU',
-"Deret: 2, 6, 12, 20, 30, ... Bilangan berikutnya adalah...",
-["36","40","42","44","48"],
-2,
-"Selisih +4, +6, +8, +10, berikutnya +12 → 30+12 = 42.");
-
-addQ('TIU',
-"Jika 3x + 5 = 20, maka nilai 2x − 1 adalah...",
-["7","8","9","10","11"],
-2,
-"3x = 15 → x = 5. Maka 2(5) − 1 = 9.");
-
-addQ('TIU',
-"Dalam sebuah kelas terdapat 30 siswa. 18 siswa menyukai matematika, 15 menyukai fisika, dan 8 menyukai keduanya. Jumlah siswa yang tidak menyukai keduanya adalah...",
-["3","4","5","6","7"],
-2,
-"Yang menyukai minimal satu = 18+15−8 = 25. Tidak menyukai keduanya = 30−25 = 5.");
-
-addQ('TIU',
-"Pola: 1, 4, 9, 16, 25, ... Bilangan berikutnya adalah...",
-["30","36","42","49","64"],
-1,
-"Pola bilangan kuadrat: 1², 2², 3², 4², 5², berikutnya 6² = 36.");
-
-addQ('TIU',
-"Semua bunga mawar berwarna merah. Bunga X bukan berwarna merah. Maka...",
-["Bunga X adalah mawar","Bunga X bukan mawar","Bunga X mungkin mawar","Semua mawar bukan bunga X","Tidak dapat disimpulkan sama sekali"],
-1,
-"Modus tollens: jika semua mawar merah dan X tidak merah, maka X bukan mawar.");
-
-addQ('TIU',
-"Sebuah barang dibeli Rp80.000 dan dijual Rp100.000. Persentase keuntungannya adalah...",
-["15%","20%","25%","30%","35%"],
-2,
-"Untung = 20.000. Persentase = 20.000/80.000 × 100% = 25%.");
-
-addQ('TIU',
-"Jika 2, 5, 10, 17, 26, ... maka suku ke-7 adalah...",
-["37","48","50","52","60"],
-2,
-"Pola n²+1: 1²+1=2, 2²+1=5, 3²+1=10, ... suku ke-7 = 7²+1 = 50.");
-
-addQ('TIU',
-"Kata 'BUNGA' berhubungan dengan 'TAMAN' seperti 'IKAN' berhubungan dengan...",
-["Darat","Air","Langit","Hutan","Gurun"],
-1,
-"Bunga hidup/berada di taman; ikan hidup/berada di air. Hubungan tempat hidup/keberadaan.");
-
-addQ('TIU',
-"Jika seorang pegawai bekerja 8 jam/hari selama 5 hari dan mendapat upah Rp400.000 per minggu, maka upah per jamnya adalah...",
-["Rp8.000","Rp10.000","Rp12.000","Rp15.000","Rp20.000"],
-1,
-"Total jam = 8×5 = 40 jam. Upah per jam = 400.000/40 = Rp10.000.");
-
-addQ('TIU',
-"Tiga orang A, B, C duduk berurutan. A di sebelah kiri B. C di sebelah kanan B. Urutan dari kiri ke kanan adalah...",
-["A, C, B","B, A, C","A, B, C","C, B, A","B, C, A"],
-2,
-"A di kiri B, C di kanan B, sehingga urutan kiri ke kanan: A, B, C.");
-
-addQ('TIU',
-"Deret: 100, 50, 25, 12,5, ... Bilangan berikutnya adalah...",
-["5","6","6,25","7,5","10"],
-2,
-"Setiap suku dibagi 2. 12,5 / 2 = 6,25.");
-
-addQ('TIU',
-"Jika P > Q dan Q > R, maka pernyataan yang pasti benar adalah...",
-["P < R","P = R","P > R","P dan R tidak dapat dibandingkan","P ≤ R"],
-2,
-"Transitivitas: P > Q > R, maka P > R.");
-
-addQ('TIU',
-"Sebuah kubus memiliki panjang rusuk 5 cm. Volume kubus tersebut adalah...",
-["25 cm³","75 cm³","100 cm³","125 cm³","150 cm³"],
-3,
-"Volume kubus = s³ = 5³ = 125 cm³.");
-
-addQ('TIU',
-"Pola: 7, 10, 16, 25, 37, ... Bilangan berikutnya adalah...",
-["49","50","52","55","58"],
-2,
-"Selisih: +3, +6, +9, +12, berikutnya +15 → 37+15 = 52.");
-
-addQ('TIU',
-"Negasi dari 'Jika saya rajin, maka saya sukses' adalah...",
-["Jika saya sukses, maka saya rajin","Saya rajin dan saya sukses","Saya rajin tetapi tidak sukses","Saya tidak rajin dan tidak sukses","Jika saya tidak rajin, maka saya tidak sukses"],
-2,
-"Negasi p→q adalah p ∧ ¬q. Jadi: saya rajin tetapi tidak sukses.");
-
-addQ('TIU',
-"Enam orang berjabat tangan satu kali dengan setiap orang lainnya. Jumlah jabat tangan adalah...",
-["10","12","15","18","20"],
-2,
-"Kombinasi C(6,2) = 6×5/2 = 15 jabat tangan.");
-
-addQ('TIU',
-"Jika 4 pekerja menyelesaikan proyek dalam 18 hari, berapa hari yang dibutuhkan 6 pekerja untuk proyek yang sama (asumsi laju sama)?",
-["10","12","13","14","15"],
-1,
-"Total kerja = 4×18 = 72 hari-orang. Dengan 6 pekerja: 72/6 = 12 hari.");
-
-addQ('TIU',
-"ANALOGI: GURU : SEKOLAH = DOKTER : ...",
-["Pasien","Rumah sakit","Obat","Perawat","Stetoskop"],
-1,
-"Guru bekerja di sekolah; dokter bekerja di rumah sakit. Hubungan profesi dan tempat kerja.");
-
-addQ('TIU',
-"Sebuah dadu dilempar sekali. Peluang muncul angka genap adalah...",
-["1/6","1/3","1/2","2/3","5/6"],
-2,
-"Angka genap pada dadu: 2, 4, 6 → 3 dari 6 = 1/2.");
-
-addQ('TIU',
-"Deret: 1, 1, 2, 3, 5, 8, 13, ... Bilangan berikutnya adalah...",
-["18","20","21","23","26"],
-2,
-"Deret Fibonacci: setiap suku jumlah dua suku sebelumnya. 8+13 = 21.");
-
-addQ('TIU',
-"Jika harga 3 buku Rp45.000, maka harga 7 buku adalah...",
-["Rp95.000","Rp100.000","Rp105.000","Rp110.000","Rp115.000"],
-2,
-"Harga 1 buku = 45.000/3 = 15.000. Harga 7 buku = 7×15.000 = Rp105.000.");
-
-addQ('TIU',
-"Semua mahasiswa adalah lulusan SMA. Budi adalah mahasiswa. Maka...",
-["Budi mungkin lulusan SMA","Budi pasti lulusan SMA","Budi bukan lulusan SMA","Budi tidak dapat disimpulkan","Budi adalah pelajar SMA"],
-1,
-"Modus ponens: semua mahasiswa lulusan SMA, Budi mahasiswa → Budi pasti lulusan SMA.");
-
-addQ('TIU',
-"Pola: 4, 9, 16, 25, 36, ... Bilangan berikutnya adalah...",
-["45","47","49","52","56"],
-2,
-"Bilangan kuadrat: 2², 3², 4², 5², 6², berikutnya 7² = 49.");
-
-/* ---------------- TKP (45 soal) ---------------- */
-/* TKP: answer = poin untuk opsi A..E (1..5) */
-addQ('TKP',
-"Anda ditugaskan memimpin tim yang anggotanya memiliki latar belakang berbeda. Sikap Anda...",
-["Membiarkan anggota bekerja sendiri tanpa koordinasi","Membagi tugas sesuai keahlian dan membangun komunikasi tim","Memilih anggota yang paling dekat dengan saya untuk tugas penting","Mengerjakan sendiri seluruh tugas agar cepat selesai","Mengatur anggota secara kaku tanpa menerima masukan"],
-[2,5,3,2,1],
-"Poin tertinggi diberikan pada upaya membagi tugas sesuai keahlian dan membangun komunikasi tim, yang mencerminkan kepemimpinan kolaboratif dan inklusif.");
-
-addQ('TKP',
-"Atasan memberikan tugas mendadak saat Anda sedang sibuk dengan pekerjaan lain. Respons Anda...",
-["Menolak tugas karena sedang sibuk","Menerima tugas dan menyusun prioritas ulang pekerjaan","Menerima tugas tetapi mengerjakannya seenaknya","Mengeluh kepada rekan kerja","Meminta rekan lain mengerjakan tugas tersebut"],
-[1,5,2,2,3],
-"Respons terbaik adalah menerima tugas dan mengatur ulang prioritas secara profesional, menunjukkan fleksibilitas dan tanggung jawab.");
-
-addQ('TKP',
-"Seorang rekan kerja melakukan kesalahan yang berdampak pada tim. Sikap Anda...",
-["Menyalahkan rekan tersebut di depan umum","Membicarakannya secara pribadi untuk mencari solusi dan mencegah terulang","Melaporkan langsung ke atasan tanpa berdiskusi","Membiarkan saja karena bukan urusan saya","Menyebarkan kesalahan tersebut kepada rekan lain"],
-[1,5,3,2,1],
-"Membicarakan secara pribadi untuk mencari solusi mencerminkan komunikasi asertif, empati, dan orientasi perbaikan tanpa mempermalukan rekan.");
-
-addQ('TKP',
-"Dalam rapat, pendapat Anda berbeda dengan mayoritas. Sikap Anda...",
-["Diam saja dan mengikuti keputusan mayoritas","Menyampaikan pendapat dengan data dan alasan, lalu menerima keputusan bersama","Memaksakan pendapat agar diterima","Meninggalkan rapat sebagai protes","Menyampaikan pendapat dengan emosi"],
-[3,5,2,1,2],
-"Poin tertinggi adalah menyampaikan pendapat secara rasional dengan data, lalu menghormati keputusan bersama—menunjukkan asertivitas dan sikap demokratis.");
-
-addQ('TKP',
-"Ada peluang pelatihan yang relevan dengan pekerjaan Anda, namun waktu pelatihan bertabrakan dengan tugas rutin. Sikap Anda...",
-["Mengabaikan peluang pelatihan","Mengikuti pelatihan dan mengatur tugas rutin agar tetap selesai","Mengikuti pelatihan tanpa memikirkan tugas rutin","Meminta orang lain mengerjakan tugas rutin sepenuhnya","Mengikuti pelatihan hanya jika tidak ada tugas sama sekali"],
-[2,5,2,2,3],
-"Mengikuti pelatihan sambil tetap menuntaskan tugas rutin menunjukkan semangat belajar dan tanggung jawab yang seimbang.");
-
-addQ('TKP',
-"Seorang warga mengajukan keluhan dengan nada emosional kepada Anda sebagai petugas layanan. Sikap Anda...",
-["Membalas dengan nada yang sama","Mendengarkan dengan tenang, memahami masalah, dan menjelaskan solusi","Meminta warga tenang dulu tanpa mendengarkan","Mengalihkan keluhan ke petugas lain","Mengabaikan keluhan karena bersikap emosional"],
-[1,5,2,2,1],
-"Poin tertinggi: mendengarkan dengan tenang, memahami, dan menjelaskan solusi—mencerminkan pelayanan prima, empati, dan profesionalisme.");
-
-addQ('TKP',
-"Pekerjaan Anda mendapat kritik dari atasan. Respons Anda...",
-["Merasa tersinggung dan membela diri","Menerima kritik sebagai masukan dan memperbaiki pekerjaan","Menganggap kritik sebagai serangan pribadi","Menyalahkan orang lain","Mengabaikan kritik tersebut"],
-[2,5,1,1,1],
-"Menerima kritik sebagai masukan untuk perbaikan menunjukkan keterbukaan, kerendahan hati, dan orientasi pengembangan diri.");
-
-addQ('TKP',
-"Anda menemukan kesalahan data dalam laporan yang akan segera diserahkan. Sikap Anda...",
-["Tetap menyerahkan laporan karena sudah dekat tenggat","Memperbaiki kesalahan sebelum menyerahkan laporan","Menyerahkan laporan dan berharap tidak ketahuan","Meminta orang lain memperbaiki tanpa memberi tahu atasan","Membatalkan penyerahan laporan tanpa koordinasi"],
-[1,5,1,2,2],
-"Memperbaiki kesalahan sebelum diserahkan menunjukkan ketelitian, integritas, dan tanggung jawab terhadap hasil kerja.");
-
-addQ('TKP',
-"Tim Anda kesulitan menyelesaikan proyek karena perbedaan pendapat. Peran yang Anda ambil...",
-["Menunggu atasan yang menyelesaikan","Menjadi penengah dan mengajak tim mencari titik temu","Memihak salah satu kelompok","Menghindari diskusi","Menyalahkan anggota yang berbeda pendapat"],
-[2,5,2,1,1],
-"Menjadi penengah dan mengajak mencari titik temu menunjukkan kemampuan mediasi, kolaborasi, dan orientasi solusi.");
-
-addQ('TKP',
-"Di lingkungan kerja baru, Anda belum mengenal rekan-rekan. Sikap Anda...",
-["Menunggu rekan lain menyapa lebih dulu","Berinisiatif berkenalan dan membangun hubungan kerja yang baik","Hanya bergaul dengan rekan satu sekolah","Fokus bekerja sendiri tanpa berinteraksi","Menghindari interaksi sosial"],
-[3,5,2,2,1],
-"Berinisiatif berkenalan menunjukkan kemampuan adaptasi sosial, keterbukaan, dan membangun jaringan kerja yang sehat.");
-
-addQ('TKP',
-"Anda diberikan tanggung jawab baru yang belum pernah Anda kerjakan. Sikap Anda...",
-["Menolak karena belum berpengalaman","Menerima, mempelajari, dan berkonsultasi untuk memastikan hasil terbaik","Menerima tetapi mengerjakan semaunya","Meminta orang lain mengerjakan seluruhnya","Menerima dengan mengeluh"],
-[1,5,2,1,2],
-"Menerima, mempelajari, dan berkonsultasi menunjukkan antusiasme belajar, tanggung jawab, dan kemauan menghadapi tantangan baru.");
-
-addQ('TKP',
-"Seorang teman meminta bantuan dana untuk keperluan pribadinya, sementara Anda sedang mengelola anggaran kegiatan. Sikap Anda...",
-["Memberikan dana kegiatan untuk membantunya","Menolak dengan sopan dan menjelaskan bahwa dana tersebut bukan untuk keperluan pribadi","Memberikan sebagian dana tanpa izin","Mengabaikan permintaannya","Menyarankan ia mengambil sendiri"],
-[1,5,1,2,3],
-"Menolak dengan sopan dan menjelaskan dasar pengelolaan anggaran menunjukkan integritas, kepatuhan pada aturan, dan komunikasi asertif.");
-
-addQ('TKP',
-"Anda melihat rekan kerja malas-malasan saat jam kerja. Sikap Anda...",
-["Membiarkan karena bukan urusan saya","Mengingatkannya dengan sopan dan mengajak kembali fokus bekerja","Melaporkan langsung tanpa berkomunikasi","Mengikuti sikapnya agar kompak","Menegurnya dengan keras di depan umum"],
-[2,5,3,1,1],
-"Mengingatkan dengan sopan dan mengajak fokus menunjukkan kepedulian terhadap kinerja tim tanpa mempermalukan rekan.");
-
-addQ('TKP',
-"Anda diminta menyelesaikan pekerjaan dengan tenggat sangat ketat. Sikap Anda...",
-["Menyerah karena merasa tidak mungkin selesai","Menyusun prioritas dan bekerja efektif sambil berkomunikasi tentang kendala","Mengerjakan asal-asalan yang penting selesai","Meminta perpanjangan waktu tanpa usaha","Menyalahkan pemberi tugas"],
-[1,5,2,2,1],
-"Menyusun prioritas, bekerja efektif, dan berkomunikasi tentang kendala adalah respons profesional dalam menghadapi tekanan waktu.");
-
-addQ('TKP',
-"Dalam sebuah kegiatan sosial, Anda diminta menjadi relawan di posisi yang kurang populer. Sikap Anda...",
-["Menolak karena posisi kurang bergengsi","Menerima dengan ikhlas dan menjalankan tugas dengan baik","Menerima tetapi mengerjakannya dengan setengah hati","Meminta posisi lain","Hanya mau menjadi relawan jika ada imbalan"],
-[1,5,2,2,1],
-"Menerima dengan ikhlas dan menjalankan tugas dengan baik menunjukkan ketulusan, kerja sama, dan pelayanan tanpa pamrih.");
-
-addQ('TKP',
-"Informasi penting yang belum tentu benar beredar di grup percakapan kantor. Sikap Anda...",
-["Langsung meneruskan informasi tersebut","Menyaring kebenarannya sebelum bertindak dan mengingatkan agar tidak menyebarkan hoaks","Membiarkan saja","Percaya begitu saja","Menyebarkan dengan menambahkan komentar negatif"],
-[1,5,2,2,1],
-"Menyaring kebenaran informasi dan mengingatkan orang lain menunjukkan literasi digital, kehati-hatian, dan tanggung jawab sosial.");
-
-addQ('TKP',
-"Anda mendapat apresiasi atas kinerja tim, namun sebagian anggota tim merasa tidak dilibatkan. Sikap Anda...",
-["Menganggap apresiasi itu milik saya sendiri","Menyampaikan bahwa keberhasilan adalah hasil kerja tim dan memberi apresiasi kepada anggota","Diam saja","Menyalahkan anggota yang merasa tidak dilibatkan","Mengambil seluruh pujian"],
-[1,5,2,2,1],
-"Menyampaikan bahwa keberhasilan adalah hasil kerja tim menunjukkan kerendahan hati, sportivitas, dan penghargaan terhadap kontribusi orang lain.");
-
-addQ('TKP',
-"Dalam proses rekrutmen, Anda mengetahui seorang pelamar menggunakan koneksi tidak resmi. Sikap Anda...",
-["Ikut membantu kelancaran dengan koneksi tersebut","Melaporkan kepada pihak berwenang sesuai prosedur dan menjaga integritas proses","Diam saja karena bukan urusan saya","Menyebarkan informasi tersebut ke media sosial","Meminta imbalan agar tidak melapor"],
-[1,5,2,1,1],
-"Melaporkan sesuai prosedur menunjukkan integritas, keberanian, dan komitmen pada proses yang adil dan transparan.");
-
-addQ('TKP',
-"Anda ditugaskan di daerah terpencil yang fasilitasnya terbatas. Sikap Anda...",
-["Menolak penugasan","Menerima penugasan dan beradaptasi serta berkreasi dengan sumber daya yang ada","Menerima tetapi terus mengeluh","Meminta pindah secepatnya","Bekerja seadanya"],
-[1,5,2,2,2],
-"Menerima, beradaptasi, dan berkreasi dengan keterbatasan menunjukkan ketangguhan, kreativitas, dan komitmen pada tugas.");
-
-addQ('TKP',
-"Seorang warga meminta Anda memproses surat secara cepat dengan memberi uang sebagai 'percepatan'. Sikap Anda...",
-["Menerima uang karena membantu warga","Menolak dengan tegas dan menjelaskan prosedur resmi yang berlaku","Menerima tetapi tidak mempercepat proses","Diam saja","Menyarankan warga memberi lebih banyak"],
-[1,5,1,2,1],
-"Menolak dengan tegas dan menjelaskan prosedur menunjukkan integritas, antikorupsi, dan profesionalisme dalam pelayanan publik.");
-
-addQ('TKP',
-"Anggota tim Anda memiliki keahlian yang lebih rendah dalam satu bidang. Sikap Anda...",
-["Mengambil alih seluruh pekerjaannya","Membimbing dan memberinya kesempatan untuk mengembangkan kemampuan","Mengabaikannya","Mengeluh kepada atasan","Mengeluarkannya dari tim"],
-[2,5,2,2,1],
-"Membimbing dan memberi kesempatan berkembang menunjukkan kepemimpinan yang memberdayakan dan kepedulian terhadap pengembangan tim.");
-
-addQ('TKP',
-"Kantor Anda menerapkan sistem kerja baru yang belum Anda kuasai. Sikap Anda...",
-["Menolak perubahan dan tetap memakai cara lama","Aktif mempelajari sistem baru dan membantu rekan lain beradaptasi","Menunggu hingga atasan memaksa","Mengeluh karena merepotkan","Mengandalkan rekan lain sepenuhnya"],
-[1,5,3,1,2],
-"Aktif mempelajari dan membantu rekan beradaptasi menunjukkan sikap adaptif, inisiatif, dan kolaboratif dalam menghadapi perubahan.");
-
-addQ('TKP',
-"Dalam diskusi kelompok, ada anggota yang pendiam dan jarang berpendapat. Sikap Anda...",
-["Mengabaikannya","Memberi kesempatan dan mendorongnya untuk menyampaikan pendapat","Memaksa dengan cara menekan","Menganggapnya tidak setuju","Mengeluhkannya"],
-[2,5,1,2,2],
-"Memberi kesempatan dan mendorong anggota pendiam menunjukkan inklusivitas dan kepedulian agar semua suara terwakili.");
-
-addQ('TKP',
-"Anda melakukan kesalahan dalam pekerjaan yang belum diketahui atasan. Sikap Anda...",
-["Menyembunyikannya","Mengakui kesalahan, melaporkan, dan menawarkan solusi perbaikan","Menyalahkan sistem","Menunggu sampai ketahuan","Meminta rekan menutupinya"],
-[1,5,1,1,1],
-"Mengakui kesalahan dan menawarkan perbaikan menunjukkan integritas, akuntabilitas, dan tanggung jawab profesional.");
-
-addQ('TKP',
-"Untuk meningkatkan kompetensi, Anda memiliki waktu luang di luar jam kerja. Sikap Anda...",
-["Menghabiskan waktu hanya untuk hiburan","Memanfaatkan waktu untuk belajar dan mengembangkan diri","Menunggu perintah atasan untuk belajar","Menganggap belajar hanya kewajiban saat pelatihan resmi","Tidak perlu belajar karena sudah cukup"],
-[2,5,2,1,1],
-"Memanfaatkan waktu untuk belajar mandiri menunjukkan motivasi berprestasi, inisiatif, dan komitmen pada pengembangan diri berkelanjutan.");
-
-addQ('TKP',
-"Dalam melayani masyarakat, Anda menemui warga yang marah karena prosedur berbelit. Sikap Anda...",
-["Menyalahkan prosedur dan menyuruh warga mengeluh ke atasan","Mendengarkan, menjelaskan prosedur dengan sabar, dan membantu mencari solusi","Membalas dengan keras","Mengabaikan warga","Meminta warga pulang"],
-[2,5,1,1,1],
-"Mendengarkan, menjelaskan dengan sabar, dan membantu mencari solusi mencerminkan pelayanan yang empatik, sabar, dan solutif.");
-
-addQ('TKP',
-"Anda memiliki ide inovasi untuk meningkatkan layanan, namun perlu persetujuan atasan. Sikap Anda...",
-["Menyimpan ide sendiri","Menyampaikan ide secara terstruktur dengan data pendukung kepada atasan","Menerapkan sendiri tanpa izin","Menunggu orang lain menyampaikannya","Menganggap ide tidak akan diterima"],
-[2,5,2,2,1],
-"Menyampaikan ide secara terstruktur dengan data menunjukkan inisiatif, kemampuan komunikasi persuasif, dan orientasi perbaikan.");
-
-addQ('TKP',
-"Rekan kerja Anda mengalami musibah dan kesulitan menyelesaikan tugasnya. Sikap Anda...",
-["Membiarkan karena bukan tanggung jawab saya","Membantu sesuai kemampuan dan berkoordinasi agar tugas tim tetap selesai","Mengambil alih seluruh tugasnya tanpa koordinasi","Mengeluhkan dampaknya pada tim","Meminta atasan menggantinya"],
-[2,5,2,2,2],
-"Membantu sesuai kemampuan sambil berkoordinasi menunjukkan empati, kerja sama tim, dan tanggung jawab kolektif tanpa mengabaikan prosedur.");
-
-addQ('TKP',
-"Dalam rapat, Anda diminta menyampaikan pendapat secara mendadak tanpa persiapan. Sikap Anda...",
-["Menolak karena tidak siap","Menyampaikan pendapat berdasarkan pemahaman dan pengalaman yang ada","Diam saja","Mengalihkan kepada orang lain","Menyampaikan pendapat asal-asalan"],
-[1,5,2,2,1],
-"Menyampaikan pendapat berdasarkan pemahaman yang ada menunjukkan kepercayaan diri, kemampuan berpikir cepat, dan kesiapan menghadapi situasi mendadak.");
-
-addQ('TKP',
-"Anda mengetahui ada praktik pemborosan anggaran di unit kerja. Sikap Anda...",
-["Membiarkan karena takut risiko","Menyampaikan masukan perbaikan melalui jalur yang sesuai","Menyebarkan ke media sosial","Mengikuti praktik tersebut","Diam saja"],
-[2,5,1,1,2],
-"Menyampaikan masukan melalui jalur yang sesuai menunjukkan keberanian yang bertanggung jawab, kepedulian pada efisiensi, dan kepatuhan prosedur.");
-
-addQ('TKP',
-"Seorang bawahan Anda melakukan inisiatif yang baik namun kurang sempurna. Sikap Anda...",
-["Mengkritik habis-habisan","Memberi apresiasi atas inisiatif dan membimbing untuk penyempurnaan","Mengabaikan inisiatifnya","Mengambil alih pekerjaannya","Menegurnya di depan umum"],
-[1,5,2,2,1],
-"Memberi apresiasi dan membimbing menunjukkan kepemimpinan yang suportif, menghargai inisiatif, dan fokus pada pengembangan.");
-
-addQ('TKP',
-"Dalam situasi darurat, Anda diminta mengambil keputusan cepat dengan informasi terbatas. Sikap Anda...",
-["Menunggu informasi lengkap meski situasi mendesak","Mengambil keputusan berdasarkan informasi yang ada dan siap mengevaluasi","Melempar keputusan kepada orang lain","Mengambil keputusan tanpa pertimbangan","Panik dan tidak bertindak"],
-[2,5,2,1,1],
-"Mengambil keputusan berdasarkan informasi yang tersedia sambil siap mengevaluasi menunjukkan ketegasan, keberanian mengambil risiko terukur, dan tanggung jawab.");
-
-addQ('TKP',
-"Anda ditawari posisi dengan gaji lebih tinggi namun di luar bidang keahlian Anda. Sikap Anda...",
-["Langsung menerima tanpa pertimbangan","Mempertimbangkan kesesuaian kompetensi, minat, dan peluang pengembangan diri","Menolak tanpa berpikir","Menerima tetapi tidak bersungguh-sungguh","Meminta saran orang lain tanpa memikirkan sendiri"],
-[1,5,2,1,3],
-"Mempertimbangkan kesesuaian kompetensi, minat, dan pengembangan diri menunjukkan kematangan dalam pengambilan keputusan karier.");
-
-addQ('TKP',
-"Rekan kerja menyampaikan informasi yang keliru kepada masyarakat. Sikap Anda...",
-["Membiarkan karena bukan tugas saya","Mengoreksi dengan sopan dan memberikan informasi yang benar","Menyalahkannya di depan umum","Ikut menyampaikan informasi yang sama","Diam saja"],
-[2,5,1,1,2],
-"Mengoreksi dengan sopan dan memberi informasi benar menunjukkan kepedulian pada akurasi, integritas, dan komunikasi yang santun.");
-
-addQ('TKP',
-"Dalam kerja tim, pembagian tugas tidak merata dan sebagian anggota merasa keberatan. Sikap Anda...",
-["Membiarkan saja","Mengajak tim mengevaluasi pembagian tugas secara adil dan transparan","Memihak anggota yang paling dekat","Mengeluh kepada atasan tanpa berdiskusi","Menolak bekerja sama"],
-[2,5,2,2,1],
-"Mengajak evaluasi pembagian tugas secara adil dan transparan menunjukkan keadilan, kemampuan fasilitasi, dan kepedulian pada keseimbangan tim.");
-
-addQ('TKP',
-"Atasan meminta Anda mengerjakan tugas yang bertentangan dengan aturan. Sikap Anda...",
-["Menerima saja karena perintah atasan","Menolak dengan sopan dan menjelaskan dasar aturannya serta menawarkan alternatif","Menerima tetapi tidak melaksanakan","Melaporkan atasan tanpa berdiskusi","Diam saja"],
-[1,5,2,2,2],
-"Menolak dengan sopan, menjelaskan dasar aturan, dan menawarkan alternatif menunjukkan integritas, keberanian moral, dan sikap konstruktif.");
-
-addQ('TKP',
-"Anda baru saja menyelesaikan tugas dengan baik dan mendapat pujian. Sikap Anda...",
-["Berpuas diri dan berhenti belajar","Tetap rendah hati dan menjadikan pujian sebagai motivasi untuk terus berkembang","Menyombongkan diri kepada rekan","Menganggap pujian tidak perlu","Merasa sudah paling hebat"],
-[1,5,1,2,1],
-"Tetap rendah hati dan menjadikan pujian sebagai motivasi menunjukkan sikap profesional, tidak cepat puas, dan berorientasi pertumbuhan.");
-
-addQ('TKP',
-"Dalam kegiatan pelayanan publik, Anda menemui warga yang tidak bisa membaca dan menulis. Sikap Anda...",
-["Menyuruhnya belajar dulu","Membantu menjelaskan dan mengisi formulir dengan sabar sesuai prosedur","Mengabaikannya","Meminta orang lain melayaninya","Menyuruhnya datang lagi nanti"],
-[1,5,1,1,2],
-"Membantu dengan sabar sesuai prosedur menunjukkan empati, pelayanan inklusif, dan kepedulian terhadap masyarakat yang membutuhkan.");
-
-addQ('TKP',
-"Sebuah tim memiliki anggota yang selalu terlambat. Sikap Anda sebagai anggota...",
-["Ikut terlambat agar kompak","Mengingatkan secara pribadi dengan sopan dan mengajak memperbaiki kedisiplinan","Melaporkan langsung ke atasan tanpa komunikasi","Mengabaikannya","Menyindirnya di depan umum"],
-[1,5,3,2,1],
-"Mengingatkan secara pribadi dengan sopan menunjukkan kepedulian pada disiplin tim tanpa mempermalukan, sekaligus menjaga komunikasi yang baik.");
-
-addQ('TKP',
-"Anda diminta memilih antara menyelesaikan tugas tepat waktu atau mengikuti kegiatan keluarga yang sudah direncanakan. Sikap Anda...",
-["Mengabaikan tugas demi keluarga","Berkomunikasi dengan atasan dan keluarga untuk mencari solusi terbaik","Meninggalkan tugas tanpa pemberitahuan","Mengikuti kegiatan keluarga tanpa memikirkan tugas","Menyelesaikan tugas asal-asalan agar cepat"],
-[1,5,1,1,2],
-"Berkomunikasi dengan atasan dan keluarga untuk mencari solusi terbaik menunjukkan keseimbangan tanggung jawab profesional dan pribadi.");
-
-addQ('TKP',
-"Dalam proses pengambilan keputusan, Anda memiliki data yang cukup namun ada tekanan dari kelompok tertentu. Sikap Anda...",
-["Mengikuti tekanan kelompok","Mengambil keputusan berdasarkan data dan aturan secara independen","Menunda keputusan tanpa alasan","Menyerahkan keputusan kepada kelompok","Mengambil keputusan sesuai keinginan pribadi"],
-[1,5,2,2,2],
-"Mengambil keputusan berdasarkan data dan aturan secara independen menunjukkan integritas, objektivitas, dan ketahanan terhadap tekanan.");
-
-addQ('TKP',
-"Seorang rekan meminta Anda menggantikannya menjaga piket pada hari libur. Sikap Anda...",
-["Menolak tanpa pertimbangan","Mempertimbangkan dan membantu jika memungkinkan dengan koordinasi yang jelas","Langsung menolak dengan keras","Menerima tetapi tidak melaksanakan","Menyarankan ia mencari orang lain sendiri"],
-[2,5,1,1,2],
-"Mempertimbangkan dan membantu dengan koordinasi jelas menunjukkan kerja sama, fleksibilitas, dan tanggung jawab yang tetap memperhatikan kondisi diri.");
-
-addQ('TKP',
-"Anda melihat potensi perbaikan layanan yang dapat mengurangi antrean. Sikap Anda...",
-["Menganggap masalah itu bukan wewenang saya","Mengusulkan ide perbaikan kepada atasan dengan dasar yang jelas","Menerapkan perubahan sendiri tanpa izin","Menunggu atasan melihat sendiri","Mengeluhkan antrean kepada rekan"],
-[2,5,2,1,2],
-"Mengusulkan ide perbaikan dengan dasar yang jelas menunjukkan inisiatif, kreativitas, dan kepedulian pada peningkatan kualitas layanan.");
-
-addQ('TKP',
-"Ada rekan kerja yang berbeda agama dan menjalankan ibadah di waktu kerja. Sikap Anda...",
-["Mengganggunya","Menghormati dan mendukung toleransi beragama di tempat kerja","Melarangnya tanpa dasar","Mengeluhkannya kepada atasan","Mengabaikannya"],
-[1,5,1,2,2],
-"Menghormati dan mendukung toleransi beragama menunjukkan sikap inklusif, menghargai perbedaan, dan menjaga kerukunan di tempat kerja.");
-
-addQ('TKP',
-"Anda gagal dalam sebuah seleksi atau ujian. Sikap Anda...",
-["Menyerah dan berhenti mencoba","Mengevaluasi kekurangan, belajar dari kegagalan, dan mencoba lagi dengan persiapan lebih baik","Menyalahkan sistem","Menyalahkan orang lain","Menganggap kegagalan sebagai akhir segalanya"],
-[1,5,1,1,1],
-"Mengevaluasi kekurangan dan belajar dari kegagalan menunjukkan ketangguhan mental, orientasi perbaikan diri, dan motivasi untuk terus mencoba.");
-
-/* ============================================================
-   STATE
-   ============================================================ */
-const SECTION_COUNTS = {TWK:30, TIU:35, TKP:45};
-const SECTION_TIME_TKP = 5; // for reference
-let answers = new Array(BANK.length).fill(null); // null = belum, else {ans:index|poin}
-let current = 0;
-let timeLeft = 100*60; // detik
-let timerInterval = null;
-let examActive = false;
-
-/* ============================================================
-   RENDER NAVIGASI
-   ============================================================ */
-function renderNav(){
-  const container = document.getElementById('navContainer');
-  let html = '';
-  let idx = 0;
-  for(const sec of ['TWK','TIU','TKP']){
-    const count = SECTION_COUNTS[sec];
-    html += `<div class="nav-section-title">${sec} (${count} soal)</div><div class="nav-grid">`;
-    for(let i=0;i<count;i++){
-      const qIdx = idx+i;
-      const answered = answers[qIdx] !== null;
-      const isCurrent = qIdx === current;
-      let cls = 'nav-btn';
-      if(answered) cls += ' answered';
-      if(isCurrent) cls += ' current';
-      html += `<button class="${cls}" onclick="jumpTo(${qIdx})">${qIdx+1}</button>`;
-    }
-    html += `</div>`;
-    idx += count;
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i], a[j]] = [a[j], a[i]];
   }
-  container.innerHTML = html;
-  const answeredCount = answers.filter(a=>a!==null).length;
-  document.getElementById('answeredCount').textContent = answeredCount;
-  document.getElementById('sisaWaktuNav').textContent = formatTime(timeLeft);
+  return a;
 }
-
-/* ============================================================
-   RENDER SOAL
-   ============================================================ */
-function renderQuestion(){
-  const q = BANK[current];
-  document.getElementById('sectionTag').textContent = q.section;
-  document.getElementById('qCounter').textContent = `Soal ${current+1} dari ${BANK.length}`;
-  document.getElementById('qText').textContent = q.q;
-  const box = document.getElementById('optionsBox');
-  box.innerHTML = '';
-  const letters = ['A','B','C','D','E'];
-  q.options.forEach((opt, i)=>{
-    const div = document.createElement('div');
-    div.className = 'option';
-    const picked = answers[current] !== null && answers[current].ans === i;
-    if(picked) div.classList.add('selected');
-    div.innerHTML = `<span class="letter">${letters[i]}</span><span class="opt-text">${opt}</span>`;
-    div.onclick = ()=> selectOption(i);
-    box.appendChild(div);
-  });
-
-  // tombol prev/next
-  document.getElementById('prevBtn').disabled = current === 0;
-  document.getElementById('nextBtn').disabled = current === BANK.length-1;
-
-  renderNav();
+function saveHistory(entry) {
+  state.history.unshift(entry);
+  if (state.history.length > 50) state.history.pop();
+  localStorage.setItem('cpns_history', JSON.stringify(state.history));
 }
-
-function selectOption(i){
-  answers[current] = {ans: i};
-  renderQuestion();
-}
-
-function jumpTo(idx){
-  current = idx;
-  renderQuestion();
+function navigate(page) {
+  state.page = page;
+  $$('#navLinks button').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+  $('#navLinks').classList.remove('open');
+  render();
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
-function goPrev(){
-  if(current>0){ current--; renderQuestion(); window.scrollTo({top:0, behavior:'smooth'}); }
-}
-function goNext(){
-  if(current<BANK.length-1){ current++; renderQuestion(); window.scrollTo({top:0, behavior:'smooth'}); }
-}
-
 /* ============================================================
-   TIMER
+   RENDER ROUTER
    ============================================================ */
-function formatTime(sec){
-  const m = Math.floor(sec/60);
-  const s = sec%60;
-  return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-}
-
-function updateTimerDisplay(){
-  const el = document.getElementById('timerBox');
-  if(!el) return;
-  el.innerHTML = `<span class="lbl">Sisa Waktu</span>${formatTime(timeLeft)}`;
-  const nav = document.getElementById('sisaWaktuNav');
-  if(nav) nav.textContent = formatTime(timeLeft);
-  if(timeLeft <= 300 && timeLeft > 0){
-    el.classList.add('warning');
-  } else {
-    el.classList.remove('warning');
+function render() {
+  const app = $('#app');
+  app.innerHTML = '';
+  switch (state.page) {
+    case 'dashboard': renderDashboard(app); break;
+    case 'simulasi': renderSimulasiPage(app); break;
+    case 'latihan-twK': renderLatihanPage(app, 'TWK'); break;
+    case 'latihan-tiu': renderLatihanPage(app, 'TIU'); break;
+    case 'latihan-tkp': renderLatihanPage(app, 'TKP'); break;
+    case 'bank': renderBank(app); break;
+    case 'riwayat': renderRiwayat(app); break;
+    case 'quiz-simulasi': renderQuizSimulasi(app); break;
+    case 'result-simulasi': renderResultSimulasi(app); break;
+    case 'quiz-latihan': renderQuizLatihan(app); break;
   }
 }
 
-function startTimer(){
-  updateTimerDisplay();
-  timerInterval = setInterval(()=>{
-    timeLeft--;
-    updateTimerDisplay();
-    if(timeLeft <= 0){
-      clearInterval(timerInterval);
-      finishExam(true);
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+function renderDashboard(app) {
+  const totalSoal = bankSoal.length;
+  const last = state.history[0];
+  app.innerHTML = `
+    <div class="card">
+      <h2>Selamat Datang di Simulasi Latihan Soal CPNS SKD 2026</h2>
+      <p class="muted">Platform latihan mandiri untuk mempersiapkan Seleksi Kompetensi Dasar (SKD) dengan pengalaman menyerupai CAT.</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box"><div class="num">${totalSoal}</div><div class="label">Total Soal Latihan</div></div>
+      <div class="stat-box"><div class="num">110</div><div class="label">Soal Simulasi CAT</div></div>
+      <div class="stat-box"><div class="num">100</div><div class="label">Menit Durasi</div></div>
+      <div class="stat-box"><div class="num">${state.history.length}</div><div class="label">Riwayat Simulasi</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Menu Utama</h2>
+      <div class="menu-grid">
+        <div class="menu-item" onclick="navigate('simulasi')">
+          <div class="icon">🖥️</div>
+          <h3>Mulai Simulasi CAT</h3>
+          <p>110 soal (TWK 30, TIU 35, TKP 45), durasi 100 menit.</p>
+        </div>
+        <div class="menu-item" onclick="navigate('latihan-twK')">
+          <div class="icon">🇮🇩</div>
+          <h3>Latihan TWK</h3>
+          <p>Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika, dll.</p>
+        </div>
+        <div class="menu-item" onclick="navigate('latihan-tiu')">
+          <div class="icon">🧠</div>
+          <h3>Latihan TIU</h3>
+          <p>Verbal, silogisme, deret angka, aritmetika, figural.</p>
+        </div>
+        <div class="menu-item" onclick="navigate('latihan-tkp')">
+          <div class="icon">🤝</div>
+          <h3>Latihan TKP</h3>
+          <p>Pelayanan publik, kerja sama, integritas, adaptasi.</p>
+        </div>
+        <div class="menu-item" onclick="navigate('bank')">
+          <div class="icon">📚</div>
+          <h3>Bank Soal</h3>
+          <p>Lihat dan filter seluruh soal latihan.</p>
+        </div>
+        <div class="menu-item" onclick="navigate('riwayat')">
+          <div class="icon">📊</div>
+          <h3>Riwayat Simulasi</h3>
+          <p>Lihat hasil simulasi sebelumnya.</p>
+        </div>
+      </div>
+    </div>
+
+    ${last ? `
+    <div class="card">
+      <h2>Hasil Simulasi Terakhir</h2>
+      <p class="muted">${last.date}</p>
+      <div class="score-grid">
+        <div class="score-card"><div class="val">${last.total}</div><div class="lbl">Total Nilai</div></div>
+        <div class="score-card"><div class="val">${last.twk}</div><div class="lbl">TWK</div></div>
+        <div class="score-card"><div class="val">${last.tiu}</div><div class="lbl">TIU</div></div>
+        <div class="score-card"><div class="val">${last.tkp}</div><div class="lbl">TKP</div></div>
+      </div>
+    </div>` : ''}
+  `;
+}
+
+/* ============================================================
+   HALAMAN SIMULASI (persiapan)
+   ============================================================ */
+function renderSimulasiPage(app) {
+  app.innerHTML = `
+    <div class="card">
+      <h2>Simulasi CAT SKD 2026</h2>
+      <p class="muted">Simulasi ini terdiri dari 110 soal dengan durasi 100 menit. Pastikan Anda siap sebelum memulai.</p>
+      <ul style="margin:14px 0 0 20px; color:var(--muted); font-size:.92rem;">
+        <li>TWK: 30 soal</li>
+        <li>TIU: 35 soal</li>
+        <li>TKP: 45 soal</li>
+        <li>Durasi: 100 menit</li>
+        <li>Navigasi nomor soal, tandai soal, auto-submit saat waktu habis</li>
+      </ul>
+      <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn" onclick="startSimulasi()">Mulai Simulasi</button>
+        <button class="btn outline" onclick="navigate('dashboard')">Kembali</button>
+      </div>
+      <p class="muted" style="margin-top:14px; font-size:.82rem;">Catatan: Bank soal contoh saat ini berisi ${bankSoal.length} soal. Untuk simulasi penuh 110 soal, tambahkan soal pada array bankSoal di kode.</p>
+    </div>
+  `;
+}
+
+/* ============================================================
+   MULAI SIMULASI
+   ============================================================ */
+function startSimulasi() {
+  // Ambil soal sesuai komposisi; jika bank kurang, ulangi soal agar tetap 110
+  const twkBank = bankSoal.filter(q => q.kategori === 'TWK');
+  const tiuBank = bankSoal.filter(q => q.kategori === 'TIU');
+  const tkpBank = bankSoal.filter(q => q.kategori === 'TKP');
+
+  function ambil(bank, n) {
+    if (bank.length === 0) return [];
+    const hasil = [];
+    while (hasil.length < n) {
+      const shuffled = shuffle(bank);
+      for (const q of shuffled) {
+        if (hasil.length >= n) break;
+        hasil.push({...q, _uid: hasil.length + '-' + Math.random().toString(36).slice(2,7)});
+      }
+    }
+    return hasil;
+  }
+
+  const questions = [
+    ...ambil(twkBank, 30).map(q => ({...q, kategori:'TWK'})),
+    ...ambil(tiuBank, 35).map(q => ({...q, kategori:'TIU'})),
+    ...ambil(tkpBank, 45).map(q => ({...q, kategori:'TKP'}))
+  ];
+
+  // Acak urutan? Simulasi CAT biasanya berurutan per kategori; kita biarkan berurutan.
+  state.simulasi = {
+    questions,
+    answers: new Array(questions.length).fill(null),
+    flagged: new Array(questions.length).fill(false),
+    current: 0,
+    startTime: Date.now(),
+    duration: 100 * 60,
+    timerId: null
+  };
+  state.page = 'quiz-simulasi';
+  render();
+  startTimer();
+}
+
+function startTimer() {
+  const sim = state.simulasi;
+  if (!sim) return;
+  clearInterval(sim.timerId);
+  sim.timerId = setInterval(() => {
+    const elapsed = Math.floor((Date.now() - sim.startTime) / 1000);
+    const remaining = sim.duration - elapsed;
+    const timerEl = $('#timer');
+    if (timerEl) {
+      timerEl.textContent = '⏱ ' + formatTime(Math.max(0, remaining));
+      timerEl.classList.toggle('warning', remaining <= 300);
+    }
+    if (remaining <= 0) {
+      clearInterval(sim.timerId);
+      finishSimulasi(true);
     }
   }, 1000);
 }
 
 /* ============================================================
-   MULAI / AKHIRI
+   QUIZ SIMULASI
    ============================================================ */
-function startExam(){
-  examActive = true;
-  document.getElementById('startScreen').style.display = 'none';
-  document.getElementById('examWrap').classList.add('active');
-  // Pastikan header timer ada
-  let timerBox = document.getElementById('timerBox');
-  if(!timerBox){
-    const header = document.querySelector('header');
-    timerBox = document.createElement('div');
-    timerBox.id = 'timerBox';
-    timerBox.className = 'timer-box';
-    header.appendChild(timerBox);
-  }
-  startTimer();
-  renderQuestion();
-}
+function renderQuizSimulasi(app) {
+  const sim = state.simulasi;
+  if (!sim) { navigate('dashboard'); return; }
+  const q = sim.questions[sim.current];
+  const elapsed = Math.floor((Date.now() - sim.startTime) / 1000);
+  const remaining = Math.max(0, sim.duration - elapsed);
 
-function confirmFinish(){
-  const unanswered = answers.filter(a=>a===null).length;
-  const text = unanswered > 0
-    ? `Masih ada <b>${unanswered}</b> soal yang belum dijawab. Yakin ingin mengakhiri ujian sekarang?`
-    : `Semua soal sudah dijawab. Yakin ingin mengakhiri ujian sekarang?`;
-  document.getElementById('confirmText').innerHTML = text;
-  document.getElementById('confirmModal').classList.add('active');
-}
-
-function closeConfirm(){
-  document.getElementById('confirmModal').classList.remove('active');
-}
-
-function finishExam(auto=false){
-  if(!examActive) return;
-  examActive = false;
-  clearInterval(timerInterval);
-  closeConfirm();
-  document.getElementById('examWrap').classList.remove('active');
-  document.getElementById('startScreen').style.display = 'none';
-  renderResult(auto);
-  document.getElementById('resultWrap').classList.add('active');
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-
-/* ============================================================
-   PENILAIAN
-   ============================================================ */
-function hitungSkor(){
-  let twkBenar=0, tiuBenar=0, tkpPoin=0;
-  BANK.forEach((q,i)=>{
-    const ans = answers[i];
-    if(ans === null) return;
-    if(q.section === 'TWK' || q.section === 'TIU'){
-      if(ans.ans === q.answer){
-        if(q.section === 'TWK') twkBenar++;
-        else tiuBenar++;
-      }
-    } else { // TKP
-      const poinArr = q.answer; // array poin
-      tkpPoin += poinArr[ans.ans];
-    }
-  });
-  const twkSkor = twkBenar * 5;
-  const tiuSkor = tiuBenar * 5;
-  // TKP max 45*5=225, skor akhir = poin (skala 1-5), total TKP = jumlah poin
-  const tkpSkor = tkpPoin; // langsung poin
-  const total = twkSkor + tiuSkor + tkpSkor;
-  return {twkBenar, tiuBenar, tkpPoin, twkSkor, tiuSkor, tkpSkor, total};
-}
-
-/* ============================================================
-   RENDER HASIL + PEMBAHASAN
-   ============================================================ */
-function renderResult(auto=false){
-  const sk = hitungSkor();
-  const passTWK = sk.twkSkor >= 65; // ambang contoh
-  const passTIU = sk.tiuSkor >= 80;
-  const passTKP = sk.tkpSkor >= 166;
-
-  let html = `
-  <div class="result-card">
-    <div class="result-head">
-      <h1>${auto ? 'Waktu Habis — Ujian Selesai' : 'Ujian Selesai'}</h1>
-      <p>Berikut hasil penilaian otomatis latihan CAT SKD Anda.</p>
+  app.innerHTML = `
+    <div class="quiz-header">
+      <div>
+        <strong>Simulasi CAT SKD</strong>
+        <div class="muted" style="font-size:.82rem;">Soal ${sim.current + 1} dari ${sim.questions.length}</div>
+      </div>
+      <div class="timer" id="timer">⏱ ${formatTime(remaining)}</div>
+      <button class="btn danger small" onclick="if(confirm('Kumpulkan jawaban sekarang?')) finishSimulasi(false)">Kumpulkan</button>
     </div>
-    <div class="score-grid">
-      <div class="score-card ${passTWK?'pass':'fail'}">
-        <div class="label">TWK</div>
-        <div class="value">${sk.twkSkor}</div>
-        <div class="detail">${sk.twkBenar} benar × 5</div>
+
+    <div class="quiz-body">
+      <div class="question-card">
+        <div class="question-meta">
+          <div>
+            <span class="badge ${q.kategori.toLowerCase()}">${q.kategori}</span>
+            <span class="badge ${q.level.toLowerCase()}">${q.level}</span>
+            <span class="muted" style="font-size:.8rem; margin-left:6px;">${q.materi}</span>
+          </div>
+          <button class="btn small outline" onclick="toggleFlag(${sim.current})">
+            ${sim.flagged[sim.current] ? '🚩 Ditandai' : '⚑ Tandai'}
+          </button>
+        </div>
+        <div class="question-text">${q.soal}</div>
+        <div class="options" id="options">
+          ${q.opsi.map((opt, i) => `
+            <label class="option ${sim.answers[sim.current] === i ? 'selected' : ''}">
+              <input type="radio" name="opt" value="${i}" ${sim.answers[sim.current] === i ? 'checked' : ''} onchange="selectAnswer(${sim.current}, ${i})">
+              <span class="letter">${String.fromCharCode(65+i)}.</span>
+              <span>${opt}</span>
+            </label>
+          `).join('')}
+        </div>
+
+        <div class="quiz-actions">
+          <button class="btn outline" onclick="prevSoal()" ${sim.current === 0 ? 'disabled' : ''}>← Sebelumnya</button>
+          <button class="btn" onclick="nextSoal()" ${sim.current === sim.questions.length - 1 ? 'disabled' : ''}>Selanjutnya →</button>
+        </div>
       </div>
-      <div class="score-card ${passTIU?'pass':'fail'}">
-        <div class="label">TIU</div>
-        <div class="value">${sk.tiuSkor}</div>
-        <div class="detail">${sk.tiuBenar} benar × 5</div>
-      </div>
-      <div class="score-card ${passTKP?'pass':'fail'}">
-        <div class="label">TKP</div>
-        <div class="value">${sk.tkpSkor}</div>
-        <div class="detail">Total poin (maks 225)</div>
-      </div>
-      <div class="score-card total">
-        <div class="label">Total Skor</div>
-        <div class="value">${sk.total}</div>
-        <div class="detail">TWK + TIU + TKP</div>
+
+      <div class="quiz-nav-panel">
+        <h3>Navigasi Soal</h3>
+        <div class="nav-grid" id="navGrid">
+          ${sim.questions.map((_, i) => {
+            const answered = sim.answers[i] !== null;
+            const flagged = sim.flagged[i];
+            const current = i === sim.current;
+            return `<button class="nav-num ${answered ? 'answered' : ''} ${flagged ? 'flagged' : ''} ${current ? 'current' : ''}" onclick="goToSoal(${i})">${i+1}</button>`;
+          }).join('')}
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--primary)"></i> Dijawab</span>
+          <span><i style="background:var(--warning)"></i> Ditandai</span>
+          <span><i style="background:#fff; border:1px solid var(--border)"></i> Belum</span>
+        </div>
+        <div style="margin-top:10px; font-size:.82rem; color:var(--muted);">
+          Terjawab: <strong>${sim.answers.filter(a => a !== null).length}</strong> / ${sim.questions.length}
+        </div>
       </div>
     </div>
-    <p style="font-size:.82rem;color:var(--gray);text-align:center;">
-      Ambang batas hanya ilustrasi (TWK 65, TIU 80, TKP 166). Nilai resmi mengikuti ketentuan instansi.
-    </p>
-  </div>
-
-  <div class="result-card">
-    <h2 style="color:var(--blue-dark);margin-bottom:12px;font-size:1.1rem;">Pembahasan Jawaban</h2>
-    <div class="filter-bar">
-      <button class="active" onclick="filterReview('all',this)">Semua</button>
-      <button onclick="filterReview('TWK',this)">TWK</button>
-      <button onclick="filterReview('TIU',this)">TIU</button>
-      <button onclick="filterReview('TKP',this)">TKP</button>
-      <button onclick="filterReview('wrong',this)">Salah/Kosong</button>
-    </div>
-    <div id="reviewList">
   `;
+}
 
-  const letters = ['A','B','C','D','E'];
-  BANK.forEach((q,i)=>{
-    const ans = answers[i];
-    let statusCls, statusText, itemCls;
-    if(q.section === 'TKP'){
-      itemCls = 'review-item tkp';
-      const picked = ans===null ? null : ans.ans;
-      const poin = picked===null ? 0 : q.answer[picked];
-      statusCls = 'status tkp';
-      statusText = picked===null ? 'Tidak dijawab' : `Skor ${poin}/5`;
-    } else {
-      const benar = ans!==null && ans.ans === q.answer;
-      if(ans===null){
-        itemCls = 'review-item wrong';
-        statusCls = 'status wrong';
-        statusText = 'Tidak dijawab';
-      } else if(benar){
-        itemCls = 'review-item correct';
-        statusCls = 'status correct';
-        statusText = 'Benar (+5)';
-      } else {
-        itemCls = 'review-item wrong';
-        statusCls = 'status wrong';
-        statusText = 'Salah (0)';
-      }
-    }
+function selectAnswer(qIndex, optIndex) {
+  state.simulasi.answers[qIndex] = optIndex;
+  // update selected class
+  $$('#options .option').forEach((el, i) => el.classList.toggle('selected', i === optIndex));
+  // update nav
+  const navBtn = $$('#navGrid .nav-num')[qIndex];
+  if (navBtn) navBtn.classList.add('answered');
+  // update counter
+  const counter = $('.quiz-nav-panel div:last-child strong');
+  if (counter) counter.textContent = state.simulasi.answers.filter(a => a !== null).length;
+}
+function goToSoal(i) {
+  state.simulasi.current = i;
+  render();
+}
+function nextSoal() {
+  if (state.simulasi.current < state.simulasi.questions.length - 1) {
+    state.simulasi.current++;
+    render();
+  }
+}
+function prevSoal() {
+  if (state.simulasi.current > 0) {
+    state.simulasi.current--;
+    render();
+  }
+}
+function toggleFlag(i) {
+  state.simulasi.flagged[i] = !state.simulasi.flagged[i];
+  render();
+}
 
-    let optsHtml = '<ul class="review-opts">';
-    q.options.forEach((opt, oi)=>{
-      let cls = '';
-      if(q.section === 'TKP'){
-        const picked = ans!==null && ans.ans===oi;
-        if(picked) cls = 'user-pick';
-      } else {
-        const isCorrect = oi === q.answer;
-        const isUser = ans!==null && ans.ans===oi;
-        if(isCorrect && isUser) cls = 'both';
-        else if(isCorrect) cls = 'correct-pick';
-        else if(isUser) cls = 'user-pick';
-      }
-      optsHtml += `<li class="${cls}">${letters[oi]}. ${opt}</li>`;
-    });
-    optsHtml += '</ul>';
+/* ============================================================
+   FINISH SIMULASI & HASIL
+   ============================================================ */
+function finishSimulasi(auto) {
+  const sim = state.simulasi;
+  if (!sim) return;
+  clearInterval(sim.timerId);
 
-    html += `
-    <div class="${itemCls}" data-section="${q.section}" data-status="${getStatusKey(q,i)}">
-      <div class="review-header">
-        <span class="tag">${q.section} • No. ${i+1}</span>
-        <span class="${statusCls}">${statusText}</span>
+  const total = sim.questions.length;
+  let benar = 0;
+  const detail = sim.questions.map((q, i) => {
+    const userAns = sim.answers[i];
+    const isCorrect = userAns === q.jawaban;
+    if (isCorrect) benar++;
+    return { ...q, userAns, isCorrect };
+  });
+
+  // Skor sederhana: TWK & TIU benar=5, TKP benar=5 (bisa disesuaikan)
+  const twk = detail.filter(d => d.kategori === 'TWK' && d.isCorrect).length * 5;
+  const tiu = detail.filter(d => d.kategori === 'TIU' && d.isCorrect).length * 5;
+  const tkp = detail.filter(d => d.kategori === 'TKP' && d.isCorrect).length * 5;
+  const totalNilai = twk + tiu + tkp;
+  const persen = total ? Math.round((benar / total) * 100) : 0;
+  const elapsed = Math.floor((Date.now() - sim.startTime) / 1000);
+
+  const entry = {
+    date: new Date().toLocaleString('id-ID'),
+    total: totalNilai,
+    twk, tiu, tkp,
+    benar, totalSoal: total, persen,
+    waktu: formatTime(elapsed)
+  };
+  saveHistory(entry);
+
+  state.simulasi = { ...sim, result: { detail, twk, tiu, tkp, totalNilai, persen, elapsed, benar, total } };
+  state.page = 'result-simulasi';
+  render();
+}
+
+function renderResultSimulasi(app) {
+  const sim = state.simulasi;
+  if (!sim || !sim.result) { navigate('dashboard'); return; }
+  const r = sim.result;
+
+  // Rekomendasi materi dari soal yang salah
+  const salahMateri = [...new Set(r.detail.filter(d => !d.isCorrect).map(d => d.materi))];
+  const rekomendasi = salahMateri.length
+    ? salahMateri.map(m => `<li>${m}</li>`).join('')
+    : '<li>Semua materi sudah dikuasai dengan baik. Pertahankan!</li>';
+
+  app.innerHTML = `
+    <div class="card">
+      <h2>Hasil Simulasi CAT SKD</h2>
+      <p class="muted">${new Date().toLocaleString('id-ID')}</p>
+
+      <div class="score-grid">
+        <div class="score-card"><div class="val">${r.totalNilai}</div><div class="lbl">Total Nilai</div></div>
+        <div class="score-card"><div class="val">${r.twk}</div><div class="lbl">Skor TWK</div></div>
+        <div class="score-card"><div class="val">${r.tiu}</div><div class="lbl">Skor TIU</div></div>
+        <div class="score-card"><div class="val">${r.tkp}</div><div class="lbl">Skor TKP</div></div>
       </div>
-      <div class="review-q">${q.q}</div>
-      ${optsHtml}
-      <div class="explanation"><b>Pembahasan:</b> ${q.explain}</div>
-    </div>`;
-  });
 
-  html += `</div></div>
-  <div style="text-align:center;margin-top:16px;">
-    <button class="btn btn-primary" onclick="location.reload()">Ulangi Ujian</button>
-  </div>`;
+      <div style="margin-top:10px;">
+        <div style="display:flex; justify-content:space-between; font-size:.88rem;">
+          <span>Persentase pencapaian</span><span><strong>${r.persen}%</strong></span>
+        </div>
+        <div class="progress-bar"><div style="width:${r.persen}%"></div></div>
+      </div>
 
-  document.getElementById('resultWrap').innerHTML = html;
+      <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:14px; font-size:.9rem;">
+        <span>✅ Benar: <strong>${r.benar}</strong></span>
+        <span>❌ Salah: <strong>${r.total - r.benar}</strong></span>
+        <span>⏱ Waktu: <strong>${formatTime(r.elapsed)}</strong></span>
+      </div>
+
+      <div style="margin-top:18px;">
+        <h3>Rekomendasi Materi</h3>
+        <ul style="margin:8px 0 0 20px; color:var(--muted); font-size:.9rem;">${rekomendasi}</ul>
+      </div>
+
+      <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn" onclick="navigate('simulasi')">Simulasi Lagi</button>
+        <button class="btn outline" onclick="navigate('riwayat')">Lihat Riwayat</button>
+        <button class="btn outline" onclick="navigate('dashboard')">Dashboard</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Pembahasan Soal</h2>
+      ${r.detail.map((d, i) => `
+        <div class="review-item ${d.isCorrect ? 'correct' : 'wrong'}">
+          <div class="q">${i+1}. ${d.soal}</div>
+          <div class="ans">Jawaban Anda: <span class="${d.isCorrect ? 'correct-ans' : 'wrong-ans'}">${d.userAns !== null ? String.fromCharCode(65+d.userAns)+'. '+d.opsi[d.userAns] : 'Tidak dijawab'}</span></div>
+          <div class="ans correct-ans">Jawaban Benar: ${String.fromCharCode(65+d.jawaban)}. ${d.opsi[d.jawaban]}</div>
+          <div class="explanation"><strong>Pembahasan:</strong> ${d.pembahasan}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
 }
 
-function getStatusKey(q,i){
-  const ans = answers[i];
-  if(q.section === 'TKP') return ans===null ? 'wrong' : 'answered';
-  if(ans===null) return 'wrong';
-  return ans.ans === q.answer ? 'correct' : 'wrong';
+/* ============================================================
+   LATIHAN PER KATEGORI
+   ============================================================ */
+function renderLatihanPage(app, kategori) {
+  const soal = bankSoal.filter(q => q.kategori === kategori);
+  app.innerHTML = `
+    <div class="card">
+      <h2>Latihan ${kategori}</h2>
+      <p class="muted">${soal.length} soal tersedia. Jawab soal satu per satu dan lihat pembahasan langsung.</p>
+      <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn" onclick="startLatihan('${kategori}')">Mulai Latihan</button>
+        <button class="btn outline" onclick="navigate('dashboard')">Kembali</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Daftar Materi ${kategori}</h3>
+      <ul style="margin:8px 0 0 20px; color:var(--muted); font-size:.9rem;">
+        ${[...new Set(soal.map(s => s.materi))].map(m => `<li>${m}</li>`).join('')}
+      </ul>
+    </div>
+  `;
 }
 
-function filterReview(type, btn){
-  document.querySelectorAll('.filter-bar button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('#reviewList .review-item').forEach(item=>{
-    const sec = item.dataset.section;
-    const status = item.dataset.status;
-    let show = true;
-    if(type === 'all') show = true;
-    else if(type === 'wrong') show = (status === 'wrong');
-    else show = (sec === type);
-    item.classList.toggle('hidden', !show);
+function startLatihan(kategori) {
+  const soal = shuffle(bankSoal.filter(q => q.kategori === kategori));
+  if (!soal.length) { alert('Belum ada soal untuk kategori ini.'); return; }
+  state.latihan = {
+    questions: soal,
+    current: 0,
+    answers: new Array(soal.length).fill(null),
+    showExplanation: new Array(soal.length).fill(false)
+  };
+  state.page = 'quiz-latihan';
+  render();
+}
+
+function renderQuizLatihan(app) {
+  const lat = state.latihan;
+  if (!lat) { navigate('dashboard'); return; }
+  const q = lat.questions[lat.current];
+  const userAns = lat.answers[lat.current];
+  const showExp = lat.showExplanation[lat.current];
+
+  app.innerHTML = `
+    <div class="quiz-header">
+      <div>
+        <strong>Latihan ${q.kategori}</strong>
+        <div class="muted" style="font-size:.82rem;">Soal ${lat.current + 1} dari ${lat.questions.length}</div>
+      </div>
+      <button class="btn outline small" onclick="navigate('latihan-${q.kategori.toLowerCase()}')">Keluar</button>
+    </div>
+
+    <div class="question-card">
+      <div class="question-meta">
+        <div>
+          <span class="badge ${q.kategori.toLowerCase()}">${q.kategori}</span>
+          <span class="badge ${q.level.toLowerCase()}">${q.level}</span>
+          <span class="muted" style="font-size:.8rem; margin-left:6px;">${q.materi}</span>
+        </div>
+      </div>
+      <div class="question-text">${q.soal}</div>
+      <div class="options">
+        ${q.opsi.map((opt, i) => {
+          let cls = 'option';
+          if (userAns !== null) {
+            if (i === q.jawaban) cls += ' selected';
+            else if (i === userAns && i !== q.jawaban) cls += ' selected';
+          }
+          return `
+            <label class="${cls}" style="${userAns !== null && i === q.jawaban ? 'border-color:var(--success); background:#dcfce7;' : ''} ${userAns !== null && i === userAns && i !== q.jawaban ? 'border-color:var(--danger); background:#fee2e2;' : ''}">
+              <input type="radio" name="opt" value="${i}" ${userAns === i ? 'checked' : ''} ${userAns !== null ? 'disabled' : ''} onchange="selectLatihan(${lat.current}, ${i})">
+              <span class="letter">${String.fromCharCode(65+i)}.</span>
+              <span>${opt}</span>
+            </label>
+          `;
+        }).join('')}
+      </div>
+
+      ${userAns !== null ? `
+        <div class="explanation" style="margin-top:14px;">
+          <strong>${userAns === q.jawaban ? '✅ Jawaban Benar' : '❌ Jawaban Salah'}</strong><br>
+          Jawaban benar: <strong>${String.fromCharCode(65+q.jawaban)}. ${q.opsi[q.jawaban]}</strong><br>
+          <em>Pembahasan:</em> ${q.pembahasan}
+        </div>
+      ` : ''}
+
+      <div class="quiz-actions">
+        <button class="btn outline" onclick="prevLatihan()" ${lat.current === 0 ? 'disabled' : ''}>← Sebelumnya</button>
+        <button class="btn" onclick="nextLatihan()" ${lat.current === lat.questions.length - 1 ? 'disabled' : ''}>Selanjutnya →</button>
+      </div>
+    </div>
+  `;
+}
+
+function selectLatihan(qIndex, optIndex) {
+  state.latihan.answers[qIndex] = optIndex;
+  render();
+}
+function nextLatihan() {
+  if (state.latihan.current < state.latihan.questions.length - 1) {
+    state.latihan.current++;
+    render();
+  }
+}
+function prevLatihan() {
+  if (state.latihan.current > 0) {
+    state.latihan.current--;
+    render();
+  }
+}
+
+/* ============================================================
+   BANK SOAL
+   ============================================================ */
+let bankFilter = { kategori: 'Semua', cari: '' };
+function renderBank(app) {
+  const filtered = bankSoal.filter(q => {
+    const matchKat = bankFilter.kategori === 'Semua' || q.kategori === bankFilter.kategori;
+    const matchCari = !bankFilter.cari || q.soal.toLowerCase().includes(bankFilter.cari.toLowerCase()) || q.materi.toLowerCase().includes(bankFilter.cari.toLowerCase());
+    return matchKat && matchCari;
   });
+
+  app.innerHTML = `
+    <div class="card">
+      <h2>Bank Soal</h2>
+      <div class="filter-row">
+        <input type="text" id="bankSearch" placeholder="Cari soal atau materi..." value="${bankFilter.cari}" oninput="bankFilter.cari=this.value; renderBank($('#app'))">
+        <select onchange="bankFilter.kategori=this.value; renderBank($('#app'))">
+          ${['Semua','TWK','TIU','TKP'].map(k => `<option value="${k}" ${bankFilter.kategori===k?'selected':''}>${k}</option>`).join('')}
+        </select>
+      </div>
+      <p class="muted">Menampilkan ${filtered.length} dari ${bankSoal.length} soal.</p>
+    </div>
+
+    ${filtered.length ? filtered.map(q => `
+      <div class="bank-item">
+        <div style="margin-bottom:6px;">
+          <span class="badge ${q.kategori.toLowerCase()}">${q.kategori}</span>
+          <span class="badge ${q.level.toLowerCase()}">${q.level}</span>
+          <span class="muted" style="font-size:.8rem; margin-left:6px;">${q.materi}</span>
+        </div>
+        <div class="q">${q.soal}</div>
+        <div class="opts">${q.opsi.map((o,i) => `${String.fromCharCode(65+i)}. ${o}`).join('<br>')}</div>
+        <div class="ans">Jawaban: ${String.fromCharCode(65+q.jawaban)}. ${q.opsi[q.jawaban]}</div>
+        <div class="explanation" style="margin-top:6px;"><strong>Pembahasan:</strong> ${q.pembahasan}</div>
+      </div>
+    `).join('') : '<div class="empty"><div class="icon">🔍</div>Tidak ada soal yang cocok.</div>'}
+  `;
+}
+
+/* ============================================================
+   RIWAYAT
+   ============================================================ */
+function renderRiwayat(app) {
+  if (!state.history.length) {
+    app.innerHTML = `
+      <div class="card">
+        <h2>Riwayat Simulasi</h2>
+        <div class="empty">
+          <div class="icon">📊</div>
+          <p>Belum ada riwayat simulasi. Mulai simulasi untuk melihat hasil di sini.</p>
+          <button class="btn" style="margin-top:12px;" onclick="navigate('simulasi')">Mulai Simulasi</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+  app.innerHTML = `
+    <div class="card">
+      <h2>Riwayat Simulasi</h2>
+      <button class="btn danger small" style="margin-bottom:12px;" onclick="if(confirm('Hapus semua riwayat?')){ state.history=[]; localStorage.removeItem('cpns_history'); render(); }">Hapus Semua</button>
+      ${state.history.map(h => `
+        <div class="history-item">
+          <div>
+            <div class="date">${h.date}</div>
+            <div style="font-size:.88rem; color:var(--muted);">Benar ${h.benar}/${h.totalSoal} • ${h.persen}% • Waktu ${h.waktu}</div>
+          </div>
+          <div style="display:flex; gap:14px; align-items:center;">
+            <div style="text-align:center;"><div class="score">${h.twk}</div><div style="font-size:.72rem;color:var(--muted)">TWK</div></div>
+            <div style="text-align:center;"><div class="score">${h.tiu}</div><div style="font-size:.72rem;color:var(--muted)">TIU</div></div>
+            <div style="text-align:center;"><div class="score">${h.tkp}</div><div style="font-size:.72rem;color:var(--muted)">TKP</div></div>
+            <div style="text-align:center;"><div class="score">${h.total}</div><div style="font-size:.72rem;color:var(--muted)">Total</div></div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
 }
 
 /* ============================================================
    INISIALISASI
    ============================================================ */
-// Tambahkan timer box ke header saat halaman dimuat (sebelum mulai)
-window.addEventListener('DOMContentLoaded', ()=>{
-  const header = document.querySelector('header');
-  const timerBox = document.createElement('div');
-  timerBox.id = 'timerBox';
-  timerBox.className = 'timer-box';
-  timerBox.innerHTML = `<span class="lbl">Sisa Waktu</span>100:00`;
-  header.appendChild(timerBox);
+document.addEventListener('DOMContentLoaded', () => {
+  $$('#navLinks button').forEach(btn => {
+    btn.addEventListener('click', () => navigate(btn.dataset.page));
+  });
+  render();
 });
 </script>
 </body>
