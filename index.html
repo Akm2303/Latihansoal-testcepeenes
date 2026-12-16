@@ -230,12 +230,49 @@
 
   .quiz-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; justify-content: space-between; }
 
+  /* ==== HASIL SIMULASI ==== */
   .score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 16px 0; }
   .score-card { background: var(--primary-light); border-radius: 10px; padding: 14px; text-align: center; }
   .score-card .val { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
   .score-card .lbl { font-size: .8rem; color: var(--muted); }
   .progress-bar { height: 10px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-top: 6px; }
   .progress-bar > div { height: 100%; background: var(--primary); border-radius: 999px; }
+
+  .result-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .result-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    background: #fafbfc;
+  }
+  .result-box h4 { font-size: .95rem; margin-bottom: 8px; }
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: .88rem;
+    padding: 3px 0;
+    color: var(--muted);
+  }
+  .result-row strong { color: var(--text); }
+  .result-row .ok { color: var(--success); font-weight: 700; }
+  .result-row .no { color: var(--danger); font-weight: 700; }
+  .score-total-big {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary);
+    text-align: center;
+    margin: 4px 0;
+  }
+  .score-total-label {
+    text-align: center;
+    font-size: .85rem;
+    color: var(--muted);
+  }
 
   .review-item { border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
   .review-item.correct { border-left: 4px solid var(--success); }
@@ -1087,9 +1124,25 @@ function finishSimulasi(auto) {
     return { ...q, userAns, isCorrect };
   });
 
-  const twk = detail.filter(d => d.kategori === 'TWK' && d.isCorrect).length * 5;
-  const tiu = detail.filter(d => d.kategori === 'TIU' && d.isCorrect).length * 5;
-  const tkp = detail.filter(d => d.kategori === 'TKP' && d.isCorrect).length * 5;
+  // Rekap per kategori
+  const rekap = {
+    TWK: { total: 0, benar: 0, salah: 0, skor: 0 },
+    TIU: { total: 0, benar: 0, salah: 0, skor: 0 },
+    TKP: { total: 0, benar: 0, salah: 0, skor: 0 }
+  };
+  detail.forEach(d => {
+    rekap[d.kategori].total++;
+    if (d.isCorrect) rekap[d.kategori].benar++;
+    else rekap[d.kategori].salah++;
+  });
+  // Skor: setiap jawaban benar = 5 poin (bisa disesuaikan)
+  rekap.TWK.skor = rekap.TWK.benar * 5;
+  rekap.TIU.skor = rekap.TIU.benar * 5;
+  rekap.TKP.skor = rekap.TKP.benar * 5;
+
+  const twk = rekap.TWK.skor;
+  const tiu = rekap.TIU.skor;
+  const tkp = rekap.TKP.skor;
   const totalNilai = twk + tiu + tkp;
   const persen = total ? Math.round((benar / total) * 100) : 0;
   const elapsed = Math.floor((Date.now() - sim.startTime) / 1000);
@@ -1098,11 +1151,12 @@ function finishSimulasi(auto) {
     date: new Date().toLocaleString('id-ID'),
     total: totalNilai, twk, tiu, tkp,
     benar, totalSoal: total, persen,
-    waktu: formatTime(elapsed)
+    waktu: formatTime(elapsed),
+    rekap
   };
   saveHistory(entry);
 
-  state.simulasi = { ...sim, result: { detail, twk, tiu, tkp, totalNilai, persen, elapsed, benar, total } };
+  state.simulasi = { ...sim, result: { detail, twk, tiu, tkp, totalNilai, persen, elapsed, benar, total, rekap } };
   state.page = 'result-simulasi';
   render();
 }
@@ -1111,22 +1165,42 @@ function renderResultSimulasi(app) {
   const sim = state.simulasi;
   if (!sim || !sim.result) { navigate('dashboard'); return; }
   const r = sim.result;
+  const rk = r.rekap;
 
   const salahMateri = [...new Set(r.detail.filter(d => !d.isCorrect).map(d => d.materi))];
   const rekomendasi = salahMateri.length
     ? salahMateri.map(m => `<li>${m}</li>`).join('')
     : '<li>Semua materi sudah dikuasai dengan baik. Pertahankan!</li>';
 
+  // Fungsi bantu render box rekap
+  function boxKategori(nama, data) {
+    return `
+      <div class="result-box">
+        <h4>${nama}</h4>
+        <div class="result-row"><span>Jumlah Soal</span><strong>${data.total}</strong></div>
+        <div class="result-row"><span>Jawaban Benar</span><span class="ok">${data.benar}</span></div>
+        <div class="result-row"><span>Jawaban Salah</span><span class="no">${data.salah}</span></div>
+        <div class="result-row"><span>Skor ${nama}</span><strong>${data.skor}</strong></div>
+      </div>
+    `;
+  }
+
   app.innerHTML = `
     <div class="card">
       <h2>Hasil Simulasi CAT SKD</h2>
       <p class="muted">${new Date().toLocaleString('id-ID')}</p>
 
+      <!-- SKOR TOTAL BESAR -->
+      <div style="text-align:center; margin:18px 0;">
+        <div class="score-total-big">${r.totalNilai}</div>
+        <div class="score-total-label">Total Nilai</div>
+      </div>
+
       <div class="score-grid">
-        <div class="score-card"><div class="val">${r.totalNilai}</div><div class="lbl">Total Nilai</div></div>
         <div class="score-card"><div class="val">${r.twk}</div><div class="lbl">Skor TWK</div></div>
         <div class="score-card"><div class="val">${r.tiu}</div><div class="lbl">Skor TIU</div></div>
         <div class="score-card"><div class="val">${r.tkp}</div><div class="lbl">Skor TKP</div></div>
+        <div class="score-card"><div class="val">${r.persen}%</div><div class="lbl">Persentase</div></div>
       </div>
 
       <div style="margin-top:10px;">
@@ -1140,6 +1214,14 @@ function renderResultSimulasi(app) {
         <span>✅ Benar: <strong>${r.benar}</strong></span>
         <span>❌ Salah: <strong>${r.total - r.benar}</strong></span>
         <span>⏱ Waktu: <strong>${formatTime(r.elapsed)}</strong></span>
+      </div>
+
+      <!-- RINCIAN BENAR / SALAH PER KATEGORI -->
+      <h3 style="margin-top:22px;">Rincian Hasil per Kategori</h3>
+      <div class="result-summary">
+        ${boxKategori('TWK', rk.TWK)}
+        ${boxKategori('TIU', rk.TIU)}
+        ${boxKategori('TKP', rk.TKP)}
       </div>
 
       <div style="margin-top:18px;">
