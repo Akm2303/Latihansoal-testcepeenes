@@ -28,7 +28,6 @@
     line-height: 1.5;
     min-height: 100vh;
   }
-  /* Navbar */
   .navbar {
     background: var(--primary);
     color: #fff;
@@ -66,10 +65,8 @@
   }
   .hamburger { display: none; background: none; border: none; color: #fff; font-size: 1.4rem; cursor: pointer; }
 
-  /* Container */
   .container { max-width: 1200px; margin: 0 auto; padding: 20px 16px 60px; }
 
-  /* Cards */
   .card {
     background: var(--card);
     border-radius: var(--radius);
@@ -81,7 +78,6 @@
   .card h3 { font-size: 1rem; margin-bottom: 8px; }
   .muted { color: var(--muted); font-size: .9rem; }
 
-  /* Buttons */
   .btn {
     display: inline-block;
     background: var(--primary);
@@ -105,7 +101,6 @@
   .btn.small { padding: 6px 12px; font-size: .82rem; }
   .btn:disabled { opacity: .5; cursor: not-allowed; }
 
-  /* Dashboard grid */
   .stats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -122,7 +117,6 @@
   .stat-box .num { font-size: 1.6rem; font-weight: 700; color: var(--primary); }
   .stat-box .label { font-size: .82rem; color: var(--muted); margin-top: 4px; }
 
-  /* Menu grid */
   .menu-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -142,7 +136,6 @@
   .menu-item h3 { font-size: 1rem; margin-bottom: 4px; }
   .menu-item p { font-size: .82rem; color: var(--muted); }
 
-  /* Quiz layout */
   .quiz-header {
     display: flex;
     flex-wrap: wrap;
@@ -205,7 +198,6 @@
   .option input { margin-top: 3px; accent-color: var(--primary); }
   .option .letter { font-weight: 700; color: var(--primary); min-width: 20px; }
 
-  /* Navigation panel */
   .quiz-nav-panel { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; height: fit-content; position: sticky; top: 130px; }
   .nav-grid {
     display: grid;
@@ -238,7 +230,6 @@
 
   .quiz-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; justify-content: space-between; }
 
-  /* Result */
   .score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 16px 0; }
   .score-card { background: var(--primary-light); border-radius: 10px; padding: 14px; text-align: center; }
   .score-card .val { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
@@ -255,7 +246,6 @@
   .review-item .ans.wrong-ans { color: var(--danger); font-weight: 600; }
   .explanation { background: #f9fafb; border-radius: 8px; padding: 10px 12px; margin-top: 8px; font-size: .88rem; }
 
-  /* Bank soal */
   .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
   .filter-row input, .filter-row select {
     padding: 8px 12px;
@@ -270,12 +260,10 @@
   .bank-item .opts { font-size: .88rem; color: var(--muted); }
   .bank-item .ans { margin-top: 8px; font-size: .88rem; color: var(--success); font-weight: 600; }
 
-  /* History */
   .history-item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 10px; }
   .history-item .date { font-size: .82rem; color: var(--muted); }
   .history-item .score { font-weight: 700; color: var(--primary); }
 
-  /* Empty state */
   .empty { text-align: center; padding: 40px 20px; color: var(--muted); }
   .empty .icon { font-size: 2.5rem; margin-bottom: 8px; }
 
@@ -324,136 +312,455 @@
 
 <script>
 /* ============================================================
-   BANK SOAL (Contoh latihan — silakan tambah sesuai kebutuhan)
-   Format: { id, kategori: 'TWK'|'TIU'|'TKP', materi, level: 'Mudah'|'Menengah'|'Sulit',
-             soal, opsi: [..], jawaban: index (0-4), pembahasan }
+   BANK SOAL LENGKAP: 110 SOAL
+   TWK: 30 soal | TIU: 35 soal | TKP: 45 soal
    ============================================================ */
 const bankSoal = [
-  // ---------- TWK ----------
+  /* ==================== TWK (30 SOAL) ==================== */
   { id:'TWK1', kategori:'TWK', materi:'Pancasila', level:'Mudah',
     soal:'Sila keempat Pancasila dilambangkan dengan gambar ...',
-    opsi:['Bintang','Rantai','Pohon Beringin','Kepala Banteng','Padi dan Kapas'],
-    jawaban:3,
-    pembahasan:'Sila keempat "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan" dilambangkan dengan kepala banteng.' },
-  { id:'TWK2', kategori:'TWK', materi:'UUD 1945', level:'Menengah',
+    opsi:['Bintang','Rantai','Pohon Beringin','Kepala Banteng','Padi dan Kapas'], jawaban:3,
+    pembahasan:'Sila keempat "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan" dilambangkan kepala banteng.' },
+  { id:'TWK2', kategori:'TWK', materi:'Pancasila', level:'Mudah',
+    soal:'Sila pertama Pancasila mengajarkan bahwa bangsa Indonesia adalah bangsa yang ...',
+    opsi:['Beragama','Bersatu','Demokratis','Adil','Beradab'], jawaban:0,
+    pembahasan:'Sila pertama "Ketuhanan Yang Maha Esa" menegaskan bangsa yang beragama.' },
+  { id:'TWK3', kategori:'TWK', materi:'Pancasila', level:'Menengah',
+    soal:'Nilai-nilai Pancasila yang diterapkan dalam kehidupan sehari-hari bersifat ...',
+    opsi:['Terpaksa','Mengikat seluruh warga negara','Hanya untuk pejabat','Hanya untuk pelajar','Sementara'], jawaban:1,
+    pembahasan:'Pancasila sebagai dasar negara mengikat seluruh warga negara dalam kehidupan bermasyarakat.' },
+  { id:'TWK4', kategori:'TWK', materi:'Pancasila', level:'Sulit',
+    soal:'Kedudukan Pancasila sebagai ideologi terbuka berarti ...',
+    opsi:['Tidak dapat berubah sama sekali','Dapat menyesuaikan perkembangan zaman tanpa mengubah nilai dasar','Bebas diubah oleh pemerintah','Hanya berlaku pada masa tertentu','Tidak mengikat'], jawaban:1,
+    pembahasan:'Ideologi terbuka mampu menyesuaikan diri dengan perkembangan tanpa mengubah nilai dasar.' },
+  { id:'TWK5', kategori:'TWK', materi:'UUD 1945', level:'Menengah',
     soal:'Pasal 1 ayat (3) UUD NRI Tahun 1945 menyatakan bahwa Indonesia adalah negara ...',
-    opsi:['Kesatuan','Hukum','Demokrasi','Federal','Serikat'],
-    jawaban:1,
-    pembahasan:'Pasal 1 ayat (3) UUD NRI 1945: "Negara Indonesia adalah negara hukum."' },
-  { id:'TWK3', kategori:'TWK', materi:'NKRI', level:'Mudah',
+    opsi:['Kesatuan','Hukum','Demokrasi','Federal','Serikat'], jawaban:1,
+    pembahasan:'Pasal 1 ayat (3): "Negara Indonesia adalah negara hukum."' },
+  { id:'TWK6', kategori:'TWK', materi:'UUD 1945', level:'Mudah',
+    soal:'UUD 1945 disahkan oleh PPKI pada tanggal ...',
+    opsi:['17 Agustus 1945','18 Agustus 1945','19 Agustus 1945','20 Agustus 1945','22 Agustus 1945'], jawaban:1,
+    pembahasan:'UUD 1945 disahkan PPKI pada 18 Agustus 1945.' },
+  { id:'TWK7', kategori:'TWK', materi:'UUD 1945', level:'Sulit',
+    soal:'Amandemen UUD 1945 dilakukan sebanyak ... kali.',
+    opsi:['2','3','4','5','6'], jawaban:2,
+    pembahasan:'Amandemen UUD 1945 dilakukan 4 kali (1999–2002).' },
+  { id:'TWK8', kategori:'TWK', materi:'NKRI', level:'Mudah',
     soal:'Konsep wawasan nusantara menegaskan bahwa wilayah NKRI merupakan ...',
-    opsi:['Kesatuan wilayah, bangsa, dan negara','Kesatuan pulau terpisah','Wilayah laut terpisah dari darat','Kesatuan ekonomi saja','Kesatuan budaya saja'],
-    jawaban:0,
-    pembahasan:'Wawasan nusantara mencakup kesatuan wilayah, bangsa, dan negara sebagai satu kesatuan yang utuh.' },
-  { id:'TWK4', kategori:'TWK', materi:'Bhinneka Tunggal Ika', level:'Menengah',
+    opsi:['Kesatuan wilayah, bangsa, dan negara','Kesatuan pulau terpisah','Wilayah laut terpisah dari darat','Kesatuan ekonomi saja','Kesatuan budaya saja'], jawaban:0,
+    pembahasan:'Wawasan nusantara mencakup kesatuan wilayah, bangsa, dan negara.' },
+  { id:'TWK9', kategori:'TWK', materi:'NKRI', level:'Menengah',
+    soal:'Deklarasi Djuanda 13 Desember 1957 menyatakan bahwa ...',
+    opsi:['Laut bebas di sekitar Indonesia','Laut di antara pulau-pulau Indonesia merupakan wilayah NKRI','Indonesia terpisah dari laut','Laut hanya milik negara tetangga','Pulau-pulau terluar bukan milik Indonesia'], jawaban:1,
+    pembahasan:'Deklarasi Djuanda menegaskan laut antar pulau sebagai wilayah Indonesia.' },
+  { id:'TWK10', kategori:'TWK', materi:'NKRI', level:'Sulit',
+    soal:'Batas wilayah NKRI menurut UNCLOS 1982 meliputi ...',
+    opsi:['Laut teritorial, ZEE, landas kontinen','Hanya laut teritorial','Hanya ZEE','Hanya landas kontinen','Hanya perairan pedalaman'], jawaban:0,
+    pembahasan:'UNCLOS 1982 mengatur laut teritorial, ZEE, dan landas kontinen.' },
+  { id:'TWK11', kategori:'TWK', materi:'Bhinneka Tunggal Ika', level:'Menengah',
     soal:'Semboyan Bhinneka Tunggal Ika pertama kali ditulis dalam kitab ...',
-    opsi:['Negarakertagama','Sutasoma','Pararaton','Arjunawiwaha','Bharatayudha'],
-    jawaban:1,
+    opsi:['Negarakertagama','Sutasoma','Pararaton','Arjunawiwaha','Bharatayudha'], jawaban:1,
     pembahasan:'Bhinneka Tunggal Ika berasal dari kitab Sutasoma karya Mpu Tantular.' },
-  { id:'TWK5', kategori:'TWK', materi:'Integritas', level:'Sulit',
-    soal:'Seorang ASN menerima hadiah dari pihak yang sedang diurus layanannya. Sikap yang mencerminkan integritas adalah ...',
-    opsi:['Menerima karena sudah biasa','Menolak dengan tegas dan melaporkan jika perlu','Menerima lalu membagikan ke rekan','Diam saja','Menerima jika nilainya kecil'],
-    jawaban:1,
-    pembahasan:'Integritas berarti konsisten antara nilai, ucapan, dan tindakan; menolak gratifikasi dan melaporkan adalah bentuk integritas.' },
-  { id:'TWK6', kategori:'TWK', materi:'Bela Negara', level:'Menengah',
-    soal:'Dasar hukum bela negara diatur dalam UUD 1945 pasal ...',
-    opsi:['27 ayat (3)','28 ayat (1)','29 ayat (2)','30 ayat (1)','31 ayat (1)'],
-    jawaban:0,
-    pembahasan:'Pasal 27 ayat (3) UUD 1945: setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara.' },
-  { id:'TWK7', kategori:'TWK', materi:'Nasionalisme', level:'Sulit',
+  { id:'TWK12', kategori:'TWK', materi:'Bhinneka Tunggal Ika', level:'Mudah',
+    soal:'Arti Bhinneka Tunggal Ika adalah ...',
+    opsi:['Berbeda-beda tetapi tetap satu','Satu untuk semua','Bersatu kita kuat','Berbeda untuk bersama','Satu nusa satu bangsa'], jawaban:0,
+    pembahasan:'Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu jua.' },
+  { id:'TWK13', kategori:'TWK', materi:'Bhinneka Tunggal Ika', level:'Sulit',
+    soal:'Sikap yang mencerminkan Bhinneka Tunggal Ika dalam masyarakat majemuk adalah ...',
+    opsi:['Mengutamakan kelompok sendiri','Menghargai perbedaan suku, agama, dan budaya','Menolak tetangga berbeda suku','Membatasi pergaulan','Menyamakan semua budaya'], jawaban:1,
+    pembahasan:'Bhinneka Tunggal Ika menuntut penghargaan terhadap perbedaan.' },
+  { id:'TWK14', kategori:'TWK', materi:'Nasionalisme', level:'Mudah',
+    soal:'Sikap nasionalisme dapat ditunjukkan dengan ...',
+    opsi:['Membeli produk luar negeri','Mencintai produk dalam negeri','Merendahkan bangsa lain','Meninggalkan budaya sendiri','Menolak semua hal asing'], jawaban:1,
+    pembahasan:'Nasionalisme diwujudkan dengan mencintai produk dalam negeri.' },
+  { id:'TWK15', kategori:'TWK', materi:'Nasionalisme', level:'Sulit',
     soal:'Paham nasionalisme yang berlebihan dan menganggap bangsa sendiri paling unggul disebut ...',
-    opsi:['Patriotisme','Chauvinisme','Kosmopolitanisme','Sukuisme','Etnosentrisme'],
-    jawaban:1,
+    opsi:['Patriotisme','Chauvinisme','Kosmopolitanisme','Sukuisme','Etnosentrisme'], jawaban:1,
     pembahasan:'Chauvinisme adalah nasionalisme berlebihan yang merendahkan bangsa lain.' },
-  { id:'TWK8', kategori:'TWK', materi:'Pilar Kebangsaan', level:'Mudah',
+  { id:'TWK16', kategori:'TWK', materi:'Nasionalisme', level:'Menengah',
+    soal:'Puncak perjuangan nasionalisme Indonesia ditandai dengan ...',
+    opsi:['Sumpah Pemuda 1928','Kebangkitan Nasional 1908','Proklamasi 1945','Budi Utomo 1908','Perjanjian Linggarjati'], jawaban:0,
+    pembahasan:'Sumpah Pemuda 1928 menjadi puncak kesadaran nasionalisme pemuda Indonesia.' },
+  { id:'TWK17', kategori:'TWK', materi:'Integritas', level:'Sulit',
+    soal:'Seorang ASN menerima hadiah dari pihak yang sedang diurus layanannya. Sikap yang mencerminkan integritas adalah ...',
+    opsi:['Menerima karena sudah biasa','Menolak dengan tegas dan melaporkan jika perlu','Menerima lalu membagikan ke rekan','Diam saja','Menerima jika nilainya kecil'], jawaban:1,
+    pembahasan:'Integritas berarti konsisten antara nilai, ucapan, dan tindakan; menolak gratifikasi dan melaporkan adalah bentuk integritas.' },
+  { id:'TWK18', kategori:'TWK', materi:'Integritas', level:'Menengah',
+    soal:'Integritas seorang pegawai negeri tercermin dari ...',
+    opsi:['Konsistensi antara ucapan dan perbuatan','Kemampuan berbicara','Jabatan yang tinggi','Gaji yang besar','Popularitas'], jawaban:0,
+    pembahasan:'Integritas adalah konsistensi antara ucapan dan perbuatan.' },
+  { id:'TWK19', kategori:'TWK', materi:'Integritas', level:'Mudah',
+    soal:'Berikut yang bukan merupakan nilai dasar ASN BerAKHLAK adalah ...',
+    opsi:['Berorientasi pelayanan','Akuntabel','Kompeten','Harmonis','Individualistis'], jawaban:4,
+    pembahasan:'Nilai ASN BerAKHLAK: Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif.' },
+  { id:'TWK20', kategori:'TWK', materi:'Bela Negara', level:'Menengah',
+    soal:'Dasar hukum bela negara diatur dalam UUD 1945 pasal ...',
+    opsi:['27 ayat (3)','28 ayat (1)','29 ayat (2)','30 ayat (1)','31 ayat (1)'], jawaban:0,
+    pembahasan:'Pasal 27 ayat (3) UUD 1945: setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara.' },
+  { id:'TWK21', kategori:'TWK', materi:'Bela Negara', level:'Mudah',
+    soal:'Hari Bela Negara diperingati setiap tanggal ...',
+    opsi:['19 Desember','17 Agustus','1 Oktober','28 Oktober','10 November'], jawaban:0,
+    pembahasan:'Hari Bela Negara diperingati 19 Desember.' },
+  { id:'TWK22', kategori:'TWK', materi:'Bela Negara', level:'Sulit',
+    soal:'Contoh bela negara di bidang pendidikan adalah ...',
+    opsi:['Belajar dengan sungguh-sungguh untuk kemajuan bangsa','Mengikuti upacara saja','Menghafal lagu nasional','Membeli bendera','Membaca berita'], jawaban:0,
+    pembahasan:'Bela negara di bidang pendidikan diwujudkan dengan belajar sungguh-sungguh.' },
+  { id:'TWK23', kategori:'TWK', materi:'Pilar Kebangsaan', level:'Mudah',
     soal:'Empat pilar kebangsaan Indonesia meliputi Pancasila, UUD 1945, NKRI, dan ...',
-    opsi:['Bhinneka Tunggal Ika','Sumpah Pemuda','Garuda Pancasila','Wawasan Nusantara','Ketahanan Nasional'],
-    jawaban:0,
+    opsi:['Bhinneka Tunggal Ika','Sumpah Pemuda','Garuda Pancasila','Wawasan Nusantara','Ketahanan Nasional'], jawaban:0,
     pembahasan:'Empat pilar kebangsaan: Pancasila, UUD 1945, NKRI, dan Bhinneka Tunggal Ika.' },
+  { id:'TWK24', kategori:'TWK', materi:'Pilar Kebangsaan', level:'Menengah',
+    soal:'Kedudukan Pancasila sebagai dasar negara berarti ...',
+    opsi:['Menjadi sumber dari segala sumber hukum','Hanya simbol negara','Hanya berlaku saat upacara','Tidak mengikat','Hanya untuk pejabat'], jawaban:0,
+    pembahasan:'Pancasila sebagai dasar negara merupakan sumber dari segala sumber hukum.' },
+  { id:'TWK25', kategori:'TWK', materi:'Pilar Kebangsaan', level:'Sulit',
+    soal:'Hubungan antara Pancasila dan UUD 1945 adalah ...',
+    opsi:['UUD 1945 merupakan penjabaran Pancasila','Keduanya tidak berkaitan','Pancasila lebih rendah dari UUD','UUD 1945 menggantikan Pancasila','Keduanya bertentangan'], jawaban:0,
+    pembahasan:'UUD 1945 merupakan penjabaran normatif dari Pancasila.' },
+  { id:'TWK26', kategori:'TWK', materi:'Pancasila', level:'Menengah',
+    soal:'Pancasila sebagai dasar negara pertama kali diusulkan oleh ...',
+    opsi:['Ir. Soekarno','Moh. Yamin','Soepomo','Hatta','Sjahrir'], jawaban:0,
+    pembahasan:'Ir. Soekarno menyampaikan usulan dasar negara pada sidang BPUPKI 1 Juni 1945.' },
+  { id:'TWK27', kategori:'TWK', materi:'UUD 1945', level:'Sulit',
+    soal:'Lembaga yang berwenang mengubah dan menetapkan UUD adalah ...',
+    opsi:['MPR','DPR','Presiden','MK','MA'], jawaban:0,
+    pembahasan:'Pasal 3 UUD 1945: MPR berwenang mengubah dan menetapkan UUD.' },
+  { id:'TWK28', kategori:'TWK', materi:'NKRI', level:'Sulit',
+    soal:'Ancaman terhadap NKRI yang bersifat ideologi adalah ...',
+    opsi:['Penyebaran paham yang bertentangan dengan Pancasila','Bencana alam','Krisis ekonomi','Perang fisik','Wabah penyakit'], jawaban:0,
+    pembahasan:'Ancaman ideologi berupa penyebaran paham yang bertentangan dengan Pancasila.' },
+  { id:'TWK29', kategori:'TWK', materi:'Bhinneka Tunggal Ika', level:'Menengah',
+    soal:'Toleransi antarumat beragama di Indonesia dijamin oleh UUD 1945 pasal ...',
+    opsi:['28E ayat (1)','29 ayat (2)','30 ayat (1)','31 ayat (1)','32 ayat (1)'], jawaban:1,
+    pembahasan:'Pasal 29 ayat (2): negara menjamin kemerdekaan tiap penduduk untuk memeluk agamanya.' },
+  { id:'TWK30', kategori:'TWK', materi:'Integritas', level:'Sulit',
+    soal:'Seorang ASN menggunakan jabatannya untuk kepentingan pribadi. Hal ini melanggar nilai ...',
+    opsi:['Akuntabel','Harmonis','Adaptif','Kolaboratif','Kompeten'], jawaban:0,
+    pembahasan:'Menggunakan jabatan untuk kepentingan pribadi melanggar nilai akuntabel.' },
 
-  // ---------- TIU ----------
+  /* ==================== TIU (35 SOAL) ==================== */
   { id:'TIU1', kategori:'TIU', materi:'Deret Angka', level:'Mudah',
     soal:'2, 4, 8, 16, ...',
-    opsi:['20','24','32','30','28'],
-    jawaban:2,
+    opsi:['20','24','32','30','28'], jawaban:2,
     pembahasan:'Setiap suku dikali 2. 16 × 2 = 32.' },
-  { id:'TIU2', kategori:'TIU', materi:'Analogi Kata', level:'Menengah',
+  { id:'TIU2', kategori:'TIU', materi:'Deret Angka', level:'Mudah',
+    soal:'3, 6, 12, 24, ...',
+    opsi:['36','48','40','42','44'], jawaban:1,
+    pembahasan:'Setiap suku dikali 2. 24 × 2 = 48.' },
+  { id:'TIU3', kategori:'TIU', materi:'Deret Angka', level:'Menengah',
+    soal:'1, 4, 9, 16, ...',
+    opsi:['20','24','25','30','36'], jawaban:2,
+    pembahasan:'Bilangan kuadrat: 1², 2², 3², 4², 5² = 25.' },
+  { id:'TIU4', kategori:'TIU', materi:'Deret Angka', level:'Menengah',
+    soal:'5, 10, 8, 16, 14, ...',
+    opsi:['28','26','24','22','20'], jawaban:0,
+    pembahasan:'Pola: ×2, −2, ×2, −2, ×2. 14 × 2 = 28.' },
+  { id:'TIU5', kategori:'TIU', materi:'Deret Angka', level:'Sulit',
+    soal:'2, 3, 5, 8, 13, ...',
+    opsi:['18','20','21','22','24'], jawaban:2,
+    pembahasan:'Deret Fibonacci: 8 + 13 = 21.' },
+  { id:'TIU6', kategori:'TIU', materi:'Analogi Kata', level:'Menengah',
     soal:'DOKTER : STETOSKOP = PETANI : ...',
-    opsi:['Sawah','Cangkul','Padi','Pupuk','Traktor'],
-    jawaban:1,
-    pembahasan:'Dokter menggunakan stetoskop sebagai alat kerja; petani menggunakan cangkul sebagai alat kerja.' },
-  { id:'TIU3', kategori:'TIU', materi:'Silogisme', level:'Menengah',
+    opsi:['Sawah','Cangkul','Padi','Pupuk','Traktor'], jawaban:1,
+    pembahasan:'Dokter menggunakan stetoskop sebagai alat kerja; petani menggunakan cangkul.' },
+  { id:'TIU7', kategori:'TIU', materi:'Analogi Kata', level:'Mudah',
+    soal:'GURU : MURID = PELATIH : ...',
+    opsi:['Atlet','Lapangan','Peluit','Wasit','Stadion'], jawaban:0,
+    pembahasan:'Guru mendidik murid; pelatih melatih atlet.' },
+  { id:'TIU8', kategori:'TIU', materi:'Analogi Kata', level:'Menengah',
+    soal:'AIR : HAUS = MAKANAN : ...',
+    opsi:['Lapar','Kenyang','Sehat','Enak','Piring'], jawaban:0,
+    pembahasan:'Air menghilangkan haus; makanan menghilangkan lapar.' },
+  { id:'TIU9', kategori:'TIU', materi:'Analogi Kata', level:'Sulit',
+    soal:'BUKU : PERPUSTAKAAN = LUKISAN : ...',
+    opsi:['Galeri','Kantor','Sekolah','Pasar','Rumah'], jawaban:0,
+    pembahasan:'Buku disimpan di perpustakaan; lukisan dipajang di galeri.' },
+  { id:'TIU10', kategori:'TIU', materi:'Silogisme', level:'Menengah',
     soal:'Semua karyawan wajib hadir. Budi adalah karyawan. Maka ...',
-    opsi:['Budi wajib hadir','Budi tidak wajib hadir','Budi mungkin hadir','Budi boleh tidak hadir','Tidak dapat disimpulkan'],
-    jawaban:0,
+    opsi:['Budi wajib hadir','Budi tidak wajib hadir','Budi mungkin hadir','Budi boleh tidak hadir','Tidak dapat disimpulkan'], jawaban:0,
     pembahasan:'Silogisme kategoris: premis mayor + premis minor → Budi wajib hadir.' },
-  { id:'TIU4', kategori:'TIU', materi:'Aritmetika', level:'Mudah',
+  { id:'TIU11', kategori:'TIU', materi:'Silogisme', level:'Mudah',
+    soal:'Semua siswa rajin belajar. Andi adalah siswa. Maka ...',
+    opsi:['Andi rajin belajar','Andi tidak rajin belajar','Andi mungkin rajin','Andi malas','Tidak dapat disimpulkan'], jawaban:0,
+    pembahasan:'Andi termasuk siswa, sehingga rajin belajar.' },
+  { id:'TIU12', kategori:'TIU', materi:'Silogisme', level:'Sulit',
+    soal:'Jika hujan turun, jalan basah. Jalan tidak basah. Maka ...',
+    opsi:['Hujan turun','Hujan tidak turun','Jalan tetap basah','Hujan mungkin turun','Tidak dapat disimpulkan'], jawaban:1,
+    pembahasan:'Modus tollens: jika P→Q dan ¬Q, maka ¬P (hujan tidak turun).' },
+  { id:'TIU13', kategori:'TIU', materi:'Analisis Logika', level:'Menengah',
+    soal:'Jika A > B dan B > C, maka ...',
+    opsi:['A > C','A < C','A = C','A ≤ C','Tidak dapat ditentukan'], jawaban:0,
+    pembahasan:'Transitivitas: A > B > C → A > C.' },
+  { id:'TIU14', kategori:'TIU', materi:'Analisis Logika', level:'Sulit',
+    soal:'Semua bunga mawar berwarna merah. Sebagian bunga di taman adalah mawar. Maka ...',
+    opsi:['Sebagian bunga di taman berwarna merah','Semua bunga di taman merah','Tidak ada bunga merah','Semua bunga di taman adalah mawar','Tidak dapat disimpulkan'], jawaban:0,
+    pembahasan:'Sebagian bunga di taman adalah mawar dan mawar merah, jadi sebagian bunga di taman merah.' },
+  { id:'TIU15', kategori:'TIU', materi:'Analisis Logika', level:'Mudah',
+    soal:'Negasi dari "Semua siswa lulus" adalah ...',
+    opsi:['Semua siswa tidak lulus','Ada siswa yang tidak lulus','Tidak ada siswa yang lulus','Sebagian siswa lulus','Semua siswa gagal'], jawaban:1,
+    pembahasan:'Negasi "semua" adalah "ada yang tidak".' },
+  { id:'TIU16', kategori:'TIU', materi:'Aritmetika', level:'Mudah',
     soal:'Jika 3x + 6 = 21, maka nilai x adalah ...',
-    opsi:['3','4','5','6','7'],
-    jawaban:2,
+    opsi:['3','4','5','6','7'], jawaban:2,
     pembahasan:'3x = 21 − 6 = 15 → x = 5.' },
-  { id:'TIU5', kategori:'TIU', materi:'Perbandingan Kuantitatif', level:'Sulit',
+  { id:'TIU17', kategori:'TIU', materi:'Aritmetika', level:'Mudah',
+    soal:'20% dari 150 adalah ...',
+    opsi:['20','25','30','35','40'], jawaban:2,
+    pembahasan:'20% × 150 = 30.' },
+  { id:'TIU18', kategori:'TIU', materi:'Aritmetika', level:'Menengah',
+    soal:'Jika harga barang naik 20% lalu turun 20%, maka harga akhir ...',
+    opsi:['Sama dengan harga awal','Lebih tinggi 4%','Lebih rendah 4%','Lebih tinggi 20%','Lebih rendah 20%'], jawaban:2,
+    pembahasan:'1,2 × 0,8 = 0,96 → turun 4%.' },
+  { id:'TIU19', kategori:'TIU', materi:'Aritmetika', level:'Sulit',
+    soal:'Rata-rata 5 bilangan adalah 12. Jika satu bilangan dihapus, rata-rata menjadi 10. Bilangan yang dihapus adalah ...',
+    opsi:['10','12','15','18','20'], jawaban:4,
+    pembahasan:'Total awal = 60. Total 4 bilangan = 40. Bilangan dihapus = 20.' },
+  { id:'TIU20', kategori:'TIU', materi:'Perbandingan Kuantitatif', level:'Sulit',
     soal:'Sebuah pekerjaan diselesaikan A dalam 6 hari dan B dalam 12 hari. Jika bekerja bersama, pekerjaan selesai dalam ...',
-    opsi:['3 hari','4 hari','5 hari','6 hari','8 hari'],
-    jawaban:1,
-    pembahasan:'1/6 + 1/12 = 2/12 + 1/12 = 3/12 = 1/4 → selesai 4 hari.' },
-  { id:'TIU6', kategori:'TIU', materi:'Penalaran Analitis', level:'Sulit',
-    soal:'Lima orang duduk berderet. A di paling kiri, C di sebelah kanan A, E di paling kanan. B tidak di sebelah E. Siapa yang duduk di tengah?',
-    opsi:['A','B','C','D','E'],
-    jawaban:2,
-    pembahasan:'Urutan: A–C–D–B–E (B tidak di sebelah E, sehingga D di tengah).' },
-  { id:'TIU7', kategori:'TIU', materi:'Kemampuan Verbal', level:'Mudah',
+    opsi:['3 hari','4 hari','5 hari','6 hari','8 hari'], jawaban:1,
+    pembahasan:'1/6 + 1/12 = 3/12 = 1/4 → selesai 4 hari.' },
+  { id:'TIU21', kategori:'TIU', materi:'Perbandingan Kuantitatif', level:'Menengah',
+    soal:'Perbandingan uang A dan B adalah 3:5. Jika total uang mereka Rp80.000, uang A adalah ...',
+    opsi:['Rp20.000','Rp30.000','Rp40.000','Rp50.000','Rp60.000'], jawaban:1,
+    pembahasan:'A = 3/8 × 80.000 = 30.000.' },
+  { id:'TIU22', kategori:'TIU', materi:'Perbandingan Kuantitatif', level:'Mudah',
+    soal:'Jika 2 pensil berharga Rp6.000, maka 5 pensil berharga ...',
+    opsi:['Rp12.000','Rp15.000','Rp18.000','Rp20.000','Rp24.000'], jawaban:1,
+    pembahasan:'Harga 1 pensil = 3.000; 5 × 3.000 = 15.000.' },
+  { id:'TIU23', kategori:'TIU', materi:'Kemampuan Verbal', level:'Mudah',
     soal:'Sinonim dari kata "ANDAL" adalah ...',
-    opsi:['Lemah','Tangguh','Ragu','Cepat','Malas'],
-    jawaban:1,
+    opsi:['Lemah','Tangguh','Ragu','Cepat','Malas'], jawaban:1,
     pembahasan:'Andal berarti dapat dipercaya/tangguh.' },
-  { id:'TIU8', kategori:'TIU', materi:'Kemampuan Figural', level:'Menengah',
+  { id:'TIU24', kategori:'TIU', materi:'Kemampuan Verbal', level:'Mudah',
+    soal:'Antonim dari kata "OPTIMIS" adalah ...',
+    opsi:['Yakin','Pesimis','Semangat','Harapan','Maju'], jawaban:1,
+    pembahasan:'Antonim optimis adalah pesimis.' },
+  { id:'TIU25', kategori:'TIU', materi:'Kemampuan Verbal', level:'Menengah',
+    soal:'Sinonim dari kata "KONKLUSIF" adalah ...',
+    opsi:['Pasti','Ragu','Samar','Kabur','Bimbang'], jawaban:0,
+    pembahasan:'Konklusif berarti pasti/menyimpulkan secara jelas.' },
+  { id:'TIU26', kategori:'TIU', materi:'Kemampuan Verbal', level:'Sulit',
+    soal:'Kata "PARADIGMA" berarti ...',
+    opsi:['Cara pandang','Peraturan','Hukuman','Pujian','Kesalahan'], jawaban:0,
+    pembahasan:'Paradigma adalah cara pandang/kerangka berpikir.' },
+  { id:'TIU27', kategori:'TIU', materi:'Kemampuan Figural', level:'Menengah',
     soal:'Pola gambar: persegi → segitiga → persegi → segitiga. Gambar berikutnya adalah ...',
-    opsi:['Persegi','Segitiga','Lingkaran','Belah ketupat','Trapesium'],
-    jawaban:0,
+    opsi:['Persegi','Segitiga','Lingkaran','Belah ketupat','Trapesium'], jawaban:0,
     pembahasan:'Pola berselang-seling persegi–segitiga, sehingga berikutnya persegi.' },
+  { id:'TIU28', kategori:'TIU', materi:'Kemampuan Figural', level:'Mudah',
+    soal:'Jika sebuah kubus memiliki 6 sisi, maka jumlah rusuknya adalah ...',
+    opsi:['8','10','12','14','16'], jawaban:2,
+    pembahasan:'Kubus memiliki 12 rusuk.' },
+  { id:'TIU29', kategori:'TIU', materi:'Kemampuan Figural', level:'Sulit',
+    soal:'Sebuah pola: ○ △ □ ○ △ □ ○ ... Gambar berikutnya adalah ...',
+    opsi:['○','△','□','◇','☆'], jawaban:1,
+    pembahasan:'Pola berulang ○ △ □, setelah ○ berikutnya △.' },
+  { id:'TIU30', kategori:'TIU', materi:'Penalaran Analitis', level:'Sulit',
+    soal:'Lima orang duduk berderet. A di paling kiri, C di sebelah kanan A, E di paling kanan. B tidak di sebelah E. Siapa yang duduk di tengah?',
+    opsi:['A','B','C','D','E'], jawaban:2,
+    pembahasan:'Urutan: A–C–D–B–E (B tidak di sebelah E, sehingga D di tengah).' },
+  { id:'TIU31', kategori:'TIU', materi:'Penalaran Analitis', level:'Menengah',
+    soal:'Jika hari ini Senin, maka 100 hari lagi adalah hari ...',
+    opsi:['Senin','Selasa','Rabu','Kamis','Jumat'], jawaban:2,
+    pembahasan:'100 mod 7 = 2. Senin + 2 = Rabu.' },
+  { id:'TIU32', kategori:'TIU', materi:'Penalaran Analitis', level:'Mudah',
+    soal:'Andi lebih tinggi dari Budi. Budi lebih tinggi dari Cici. Siapa yang paling tinggi?',
+    opsi:['Andi','Budi','Cici','Sama tinggi','Tidak dapat ditentukan'], jawaban:0,
+    pembahasan:'Andi > Budi > Cici, jadi Andi paling tinggi.' },
+  { id:'TIU33', kategori:'TIU', materi:'Aritmetika', level:'Menengah',
+    soal:'Sebuah mobil menempuh 120 km dalam 2 jam. Kecepatan rata-ratanya adalah ...',
+    opsi:['40 km/jam','50 km/jam','60 km/jam','70 km/jam','80 km/jam'], jawaban:2,
+    pembahasan:'120 ÷ 2 = 60 km/jam.' },
+  { id:'TIU34', kategori:'TIU', materi:'Deret Angka', level:'Sulit',
+    soal:'1, 2, 6, 24, 120, ...',
+    opsi:['240','360','480','600','720'], jawaban:4,
+    pembahasan:'Pola ×2, ×3, ×4, ×5, ×6. 120 × 6 = 720.' },
+  { id:'TIU35', kategori:'TIU', materi:'Analisis Logika', level:'Menengah',
+    soal:'Jika P benar maka Q benar. Q salah. Maka ...',
+    opsi:['P benar','P salah','P dan Q benar','P dan Q salah','Tidak dapat disimpulkan'], jawaban:1,
+    pembahasan:'Modus tollens: P→Q, ¬Q → ¬P.' },
 
-  // ---------- TKP ----------
+  /* ==================== TKP (45 SOAL) ==================== */
   { id:'TKP1', kategori:'TKP', materi:'Pelayanan Publik', level:'Mudah',
     soal:'Seorang warga mengeluh karena berkasnya belum selesai. Sikap Anda sebagai petugas ...',
-    opsi:['Menyuruhnya menunggu tanpa penjelasan','Meminta maaf dan menjelaskan prosesnya dengan jelas','Mengabaikan karena bukan tugas Anda','Menyalahkan rekan kerja','Menyuruh datang besok tanpa solusi'],
-    jawaban:1,
+    opsi:['Menyuruhnya menunggu tanpa penjelasan','Meminta maaf dan menjelaskan prosesnya dengan jelas','Mengabaikan karena bukan tugas Anda','Menyalahkan rekan kerja','Menyuruh datang besok tanpa solusi'], jawaban:1,
     pembahasan:'Pelayanan publik yang baik mengedepankan empati, komunikasi jelas, dan solusi.' },
-  { id:'TKP2', kategori:'TKP', materi:'Kerja Sama', level:'Menengah',
-    soal:'Tim Anda kesulitan menyelesaikan proyek karena pembagian tugas tidak merata. Tindakan Anda ...',
-    opsi:['Mengerjakan semua sendiri','Diam dan menunggu instruksi','Mengusulkan rapat evaluasi pembagian tugas','Menyalahkan anggota lain','Mengundurkan diri dari tim'],
-    jawaban:2,
-    pembahasan:'Kerja sama yang baik melibatkan komunikasi untuk evaluasi dan perbaikan bersama.' },
-  { id:'TKP3', kategori:'TKP', materi:'Integritas', level:'Sulit',
-    soal:'Anda menemukan kelebihan uang tunai di meja kasir kantor. Sikap Anda ...',
-    opsi:['Mengambil sebagai milik','Melaporkan ke atasan dan mencatatnya','Diam saja','Membagi dengan rekan','Menyimpan sementara tanpa lapor'],
-    jawaban:1,
-    pembahasan:'Integritas berarti jujur dan melaporkan temuan sesuai prosedur.' },
-  { id:'TKP4', kategori:'TKP', materi:'Adaptasi', level:'Menengah',
-    soal:'Anda dipindahkan ke unit kerja dengan sistem baru yang belum Anda pahami. Sikap Anda ...',
-    opsi:['Menolak tugas','Mempelajari sistem baru dan bertanya kepada rekan','Bekerja seperti biasa tanpa menyesuaikan','Mengeluh kepada atasan','Menunda pekerjaan'],
-    jawaban:1,
-    pembahasan:'Adaptasi ditunjukkan dengan kemauan belajar dan menyesuaikan diri.' },
-  { id:'TKP5', kategori:'TKP', materi:'Teknologi Informasi', level:'Mudah',
-    soal:'Kantor Anda menerapkan aplikasi baru untuk pelayanan. Sikap Anda ...',
-    opsi:['Menghindari penggunaan','Mempelajari aplikasi agar pekerjaan lebih efektif','Meminta rekan mengerjakan','Menggunakan cara lama saja','Mengeluh karena sulit'],
-    jawaban:1,
-    pembahasan:'Pemanfaatan teknologi informasi mendukung efektivitas kerja.' },
-  { id:'TKP6', kategori:'TKP', materi:'Profesionalisme', level:'Sulit',
-    soal:'Atasan memberi tugas mendesak di luar jam kerja. Sikap Anda ...',
-    opsi:['Menolak karena di luar jam kerja','Menerima dan menyelesaikan sesuai kemampuan serta komunikasi','Menerima tetapi tidak mengerjakan','Meminta tambahan waktu tanpa alasan','Menyuruh orang lain'],
-    jawaban:1,
-    pembahasan:'Profesionalisme: tanggung jawab dan komunikasi yang baik.' },
-  { id:'TKP7', kategori:'TKP', materi:'Jejaring Kerja', level:'Menengah',
+  { id:'TKP2', kategori:'TKP', materi:'Pelayanan Publik', level:'Menengah',
+    soal:'Anda sedang melayani warga, lalu telepon kantor berdering. Sikap Anda ...',
+    opsi:['Mengangkat telepon sambil melayani','Meminta izin sebentar untuk mengangkat telepon','Mengabaikan telepon','Menyuruh warga menunggu lama','Menghentikan pelayanan'], jawaban:1,
+    pembahasan:'Meminta izin menunjukkan profesionalisme dan penghargaan kepada warga.' },
+  { id:'TKP3', kategori:'TKP', materi:'Pelayanan Publik', level:'Sulit',
+    soal:'Seorang warga marah-marah karena pelayanan lambat. Sikap Anda ...',
+    opsi:['Membalas dengan kasar','Mendengarkan dengan tenang dan meminta maaf serta menjelaskan','Mengusir warga','Mengabaikan','Memanggil satpam'], jawaban:1,
+    pembahasan:'Pelayanan publik yang baik mengedepankan empati dan komunikasi.' },
+  { id:'TKP4', kategori:'TKP', materi:'Pelayanan Publik', level:'Mudah',
+    soal:'Prinsip pelayanan publik yang utama adalah ...',
+    opsi:['Cepat, mudah, dan transparan','Mahal dan rumit','Hanya untuk pejabat','Tertutup','Lambat'], jawaban:0,
+    pembahasan:'Pelayanan publik harus cepat, mudah, transparan, dan akuntabel.' },
+  { id:'TKP5', kategori:'TKP', materi:'Pelayanan Publik', level:'Menengah',
+    soal:'Anda menemukan prosedur pelayanan yang berbelit. Sikap Anda ...',
+    opsi:['Membiarkan','Mengusulkan penyederhanaan prosedur kepada atasan','Mengeluh','Menyalahkan warga','Bekerja apa adanya'], jawaban:1,
+    pembahasan:'Inisiatif memperbaiki prosedur menunjukkan orientasi pelayanan.' },
+  { id:'TKP6', kategori:'TKP', materi:'Jejaring Kerja', level:'Menengah',
     soal:'Anda membutuhkan data dari instansi lain untuk pekerjaan Anda. Tindakan Anda ...',
-    opsi:['Menunggu data datang sendiri','Menghubungi instansi terkait secara resmi dan membangun komunikasi','Meminta rekan yang punya kenalan','Menggunakan data lama','Membatalkan pekerjaan'],
-    jawaban:1,
+    opsi:['Menunggu data datang sendiri','Menghubungi instansi terkait secara resmi dan membangun komunikasi','Meminta rekan yang punya kenalan','Menggunakan data lama','Membatalkan pekerjaan'], jawaban:1,
     pembahasan:'Jejaring kerja dibangun melalui komunikasi resmi dan kolaborasi.' },
-  { id:'TKP8', kategori:'TKP', materi:'Pengambilan Keputusan', level:'Sulit',
+  { id:'TKP7', kategori:'TKP', materi:'Jejaring Kerja', level:'Mudah',
+    soal:'Manfaat utama jejaring kerja adalah ...',
+    opsi:['Memperluas akses informasi dan kolaborasi','Mendapatkan uang','Meningkatkan jabatan','Mencari kesalahan orang','Menghindari pekerjaan'], jawaban:0,
+    pembahasan:'Jejaring kerja memperluas akses informasi dan kolaborasi.' },
+  { id:'TKP8', kategori:'TKP', materi:'Jejaring Kerja', level:'Sulit',
+    soal:'Anda ditugaskan ke daerah baru dan belum kenal siapa pun. Sikap Anda ...',
+    opsi:['Menutup diri','Aktif berkenalan dan membangun relasi dengan warga serta rekan kerja','Hanya bergaul dengan satu orang','Menunggu didekati','Sibuk sendiri'], jawaban:1,
+    pembahasan:'Aktif membangun relasi menunjukkan kemampuan jejaring kerja.' },
+  { id:'TKP9', kategori:'TKP', materi:'Sosial Budaya', level:'Mudah',
+    soal:'Anda ditempatkan di daerah dengan adat yang berbeda. Sikap Anda ...',
+    opsi:['Menolak adat setempat','Menghormati dan mempelajari adat setempat','Mengabaikan','Mengkritik','Menyendiri'], jawaban:1,
+    pembahasan:'Menghormati budaya setempat mencerminkan adaptasi sosial budaya.' },
+  { id:'TKP10', kategori:'TKP', materi:'Sosial Budaya', level:'Menengah',
+    soal:'Rekan kerja Anda berasal dari suku berbeda dan sering bercerita tentang budayanya. Sikap Anda ...',
+    opsi:['Mendengarkan dan menghargai','Menyela dengan cerita suku Anda','Mengabaikan','Menertawakan','Menyuruh diam'], jawaban:0,
+    pembahasan:'Menghargai perbedaan budaya adalah wujud kompetensi sosial budaya.' },
+  { id:'TKP11', kategori:'TKP', materi:'Sosial Budaya', level:'Sulit',
+    soal:'Dalam rapat, terjadi perbedaan pendapat karena latar belakang budaya. Sikap Anda ...',
+    opsi:['Memihak kelompok sendiri','Mengarahkan diskusi untuk saling memahami','Menghentikan rapat','Diam saja','Meninggalkan rapat'], jawaban:1,
+    pembahasan:'Mengarahkan diskusi inklusif menunjukkan kompetensi sosial budaya.' },
+  { id:'TKP12', kategori:'TKP', materi:'Teknologi Informasi', level:'Mudah',
+    soal:'Kantor Anda menerapkan aplikasi baru untuk pelayanan. Sikap Anda ...',
+    opsi:['Menghindari penggunaan','Mempelajari aplikasi agar pekerjaan lebih efektif','Meminta rekan mengerjakan','Menggunakan cara lama saja','Mengeluh karena sulit'], jawaban:1,
+    pembahasan:'Pemanfaatan teknologi informasi mendukung efektivitas kerja.' },
+  { id:'TKP13', kategori:'TKP', materi:'Teknologi Informasi', level:'Menengah',
+    soal:'Anda diminta mengikuti pelatihan aplikasi baru secara daring. Sikap Anda ...',
+    opsi:['Mengikuti dengan sungguh-sungguh','Mengikuti sambil mengerjakan hal lain','Mengabaikan','Meminta orang lain','Menolak'], jawaban:0,
+    pembahasan:'Mengikuti pelatihan dengan sungguh-sungguh menunjukkan kesiapan adaptasi teknologi.' },
+  { id:'TKP14', kategori:'TKP', materi:'Teknologi Informasi', level:'Sulit',
+    soal:'Anda menemukan data penting kantor yang tidak terenkripsi di komputer bersama. Sikap Anda ...',
+    opsi:['Membiarkan','Melaporkan kepada atasan/IT untuk pengamanan','Menyebarkan','Mengabaikan','Menghapus'], jawaban:1,
+    pembahasan:'Kepedulian terhadap keamanan informasi adalah bagian kompetensi TI.' },
+  { id:'TKP15', kategori:'TKP', materi:'Profesionalisme', level:'Sulit',
+    soal:'Atasan memberi tugas mendesak di luar jam kerja. Sikap Anda ...',
+    opsi:['Menolak karena di luar jam kerja','Menerima dan menyelesaikan sesuai kemampuan serta komunikasi','Menerima tetapi tidak mengerjakan','Meminta tambahan waktu tanpa alasan','Menyuruh orang lain'], jawaban:1,
+    pembahasan:'Profesionalisme: tanggung jawab dan komunikasi yang baik.' },
+  { id:'TKP16', kategori:'TKP', materi:'Profesionalisme', level:'Mudah',
+    soal:'Anda datang terlambat ke kantor. Sikap Anda ...',
+    opsi:['Menyalahkan lalu lintas','Meminta maaf dan berusaha tidak terulang','Diam saja','Mencari alasan','Menyalahkan rekan'], jawaban:1,
+    pembahasan:'Profesionalisme mencakup tanggung jawab atas kesalahan.' },
+  { id:'TKP17', kategori:'TKP', materi:'Profesionalisme', level:'Menengah',
+    soal:'Anda diberi tugas yang belum pernah Anda kerjakan. Sikap Anda ...',
+    opsi:['Menolak tugas','Menerima dan berusaha mempelajari serta bertanya','Menerima tetapi menunda','Menyuruh rekan','Mengabaikan'], jawaban:1,
+    pembahasan:'Profesionalisme: menerima tantangan dan mau belajar.' },
+  { id:'TKP18', kategori:'TKP', materi:'Integritas', level:'Sulit',
+    soal:'Anda menemukan kelebihan uang tunai di meja kasir kantor. Sikap Anda ...',
+    opsi:['Mengambil sebagai milik','Melaporkan ke atasan dan mencatatnya','Diam saja','Membagi dengan rekan','Menyimpan sementara tanpa lapor'], jawaban:1,
+    pembahasan:'Integritas berarti jujur dan melaporkan temuan sesuai prosedur.' },
+  { id:'TKP19', kategori:'TKP', materi:'Integritas', level:'Menengah',
+    soal:'Seorang rekan meminta Anda memalsukan absensi. Sikap Anda ...',
+    opsi:['Menolak dengan tegas','Menerima karena teman','Menerima dengan syarat','Diam saja','Menolak sambil marah'], jawaban:0,
+    pembahasan:'Menolak dengan tegas menunjukkan integritas.' },
+  { id:'TKP20', kategori:'TKP', materi:'Integritas', level:'Mudah',
+    soal:'Nilai integritas seorang ASN tercermin dari ...',
+    opsi:['Kejujuran dan konsistensi','Kepintaran','Kekayaan','Popularitas','Kekuasaan'], jawaban:0,
+    pembahasan:'Integritas tercermin dari kejujuran dan konsistensi.' },
+  { id:'TKP21', kategori:'TKP', materi:'Adaptasi', level:'Menengah',
+    soal:'Anda dipindahkan ke unit kerja dengan sistem baru yang belum Anda pahami. Sikap Anda ...',
+    opsi:['Menolak tugas','Mempelajari sistem baru dan bertanya kepada rekan','Bekerja seperti biasa tanpa menyesuaikan','Mengeluh kepada atasan','Menunda pekerjaan'], jawaban:1,
+    pembahasan:'Adaptasi ditunjukkan dengan kemauan belajar dan menyesuaikan diri.' },
+  { id:'TKP22', kategori:'TKP', materi:'Adaptasi', level:'Mudah',
+    soal:'Peraturan kantor berubah. Sikap Anda ...',
+    opsi:['Menolak perubahan','Mempelajari dan menyesuaikan diri','Mengabaikan','Mengeluh','Menunggu orang lain'], jawaban:1,
+    pembahasan:'Adaptasi berarti mau menyesuaikan diri dengan perubahan.' },
+  { id:'TKP23', kategori:'TKP', materi:'Adaptasi', level:'Sulit',
+    soal:'Anda harus bekerja dengan tim baru yang gaya kerjanya berbeda. Sikap Anda ...',
+    opsi:['Memaksakan gaya sendiri','Menyesuaikan diri dan mencari titik tengah','Menolak bekerja','Diam saja','Mengeluh'], jawaban:1,
+    pembahasan:'Adaptasi dalam tim membutuhkan penyesuaian dan komunikasi.' },
+  { id:'TKP24', kategori:'TKP', materi:'Kerja Sama', level:'Menengah',
+    soal:'Tim Anda kesulitan menyelesaikan proyek karena pembagian tugas tidak merata. Tindakan Anda ...',
+    opsi:['Mengerjakan semua sendiri','Diam dan menunggu instruksi','Mengusulkan rapat evaluasi pembagian tugas','Menyalahkan anggota lain','Mengundurkan diri dari tim'], jawaban:2,
+    pembahasan:'Kerja sama yang baik melibatkan komunikasi untuk evaluasi dan perbaikan bersama.' },
+  { id:'TKP25', kategori:'TKP', materi:'Kerja Sama', level:'Mudah',
+    soal:'Rekan kerja Anda kesulitan menyelesaikan tugas. Sikap Anda ...',
+    opsi:['Membantu sesuai kemampuan','Membiarkan','Menyalahkan','Melaporkan ke atasan tanpa membantu','Mengabaikan'], jawaban:0,
+    pembahasan:'Membantu rekan sesuai kemampuan mencerminkan kerja sama.' },
+  { id:'TKP26', kategori:'TKP', materi:'Kerja Sama', level:'Sulit',
+    soal:'Anda dan rekan memiliki pendapat berbeda dalam rapat. Sikap Anda ...',
+    opsi:['Memaksakan pendapat','Mendengarkan dan mencari solusi bersama','Diam saja','Marah','Meninggalkan rapat'], jawaban:1,
+    pembahasan:'Kerja sama yang baik mengedepankan musyawarah.' },
+  { id:'TKP27', kategori:'TKP', materi:'Pengambilan Keputusan', level:'Sulit',
     soal:'Dalam rapat, terjadi perdebatan sengit antara dua pihak. Sebagai pemimpin rapat, Anda ...',
-    opsi:['Memihak salah satu','Mendengarkan semua pendapat dan mengarahkan pada solusi bersama','Menghentikan rapat','Membiarkan sampai selesai sendiri','Menunda keputusan tanpa alasan'],
-    jawaban:1,
-    pembahasan:'Pengambilan keputusan yang baik berdasarkan musyawarah dan data.' }
+    opsi:['Memihak salah satu','Mendengarkan semua pendapat dan mengarahkan pada solusi bersama','Menghentikan rapat','Membiarkan sampai selesai sendiri','Menunda keputusan tanpa alasan'], jawaban:1,
+    pembahasan:'Pengambilan keputusan yang baik berdasarkan musyawarah dan data.' },
+  { id:'TKP28', kategori:'TKP', materi:'Pengambilan Keputusan', level:'Menengah',
+    soal:'Anda harus memilih dua proposal yang sama-sama baik. Sikap Anda ...',
+    opsi:['Memilih berdasarkan data dan tujuan organisasi','Memilih berdasarkan kedekatan','Memilih acak','Menunda terus','Menyuruh orang lain'], jawaban:0,
+    pembahasan:'Keputusan yang baik berdasarkan data dan tujuan organisasi.' },
+  { id:'TKP29', kategori:'TKP', materi:'Pengambilan Keputusan', level:'Mudah',
+    soal:'Keputusan yang baik sebaiknya diambil dengan ...',
+    opsi:['Data dan pertimbangan matang','Emosi','Tebakan','Tekanan','Asal-asalan'], jawaban:0,
+    pembahasan:'Keputusan yang baik berdasarkan data dan pertimbangan matang.' },
+  { id:'TKP30', kategori:'TKP', materi:'Pelayanan Publik', level:'Sulit',
+    soal:'Anda melihat rekan kerja tidak melayani warga dengan baik. Sikap Anda ...',
+    opsi:['Membiarkan','Menegur dengan baik dan mengingatkan','Melaporkan langsung tanpa komunikasi','Ikut tidak melayani','Menyebarkan'], jawaban:1,
+    pembahasan:'Menegur dengan baik menunjukkan kepedulian terhadap pelayanan publik.' },
+  { id:'TKP31', kategori:'TKP', materi:'Jejaring Kerja', level:'Sulit',
+    soal:'Anda ditugaskan membangun kemitraan dengan organisasi luar. Langkah pertama Anda ...',
+    opsi:['Menyusun tujuan dan menghubungi pihak terkait','Menunggu perintah','Mengabaikan','Menyuruh orang lain','Menunda'], jawaban:0,
+    pembahasan:'Langkah pertama membangun kemitraan adalah menyusun tujuan dan komunikasi.' },
+  { id:'TKP32', kategori:'TKP', materi:'Sosial Budaya', level:'Sulit',
+    soal:'Anda menemukan tradisi setempat yang bertentangan dengan aturan kantor. Sikap Anda ...',
+    opsi:['Menolak mentah-mentah','Mengomunikasikan dengan bijak dan mencari solusi','Membiarkan','Mengikuti tanpa pertimbangan','Melaporkan tanpa dialog'], jawaban:1,
+    pembahasan:'Komunikasi bijak menunjukkan kompetensi sosial budaya.' },
+  { id:'TKP33', kategori:'TKP', materi:'Teknologi Informasi', level:'Sulit',
+    soal:'Anda diminta mengelola data pelayanan secara digital. Sikap Anda ...',
+    opsi:['Menolak','Mempelajari dan menjaga keamanan data','Menyuruh orang lain','Mengabaikan','Menggunakan cara manual'], jawaban:1,
+    pembahasan:'Mengelola data digital dengan aman adalah kompetensi TI.' },
+  { id:'TKP34', kategori:'TKP', materi:'Profesionalisme', level:'Sulit',
+    soal:'Anda menemukan kesalahan dalam laporan yang akan diserahkan ke atasan. Sikap Anda ...',
+    opsi:['Membiarkan','Memperbaiki sebelum diserahkan','Menyalahkan rekan','Menunda','Menyerahkan apa adanya'], jawaban:1,
+    pembahasan:'Profesionalisme berarti teliti dan bertanggung jawab.' },
+  { id:'TKP35', kategori:'TKP', materi:'Integritas', level:'Sulit',
+    soal:'Anda ditawari uang oleh warga agar urusannya dipercepat. Sikap Anda ...',
+    opsi:['Menerima','Menolak dan menjelaskan prosedur','Menerima jika kecil','Diam saja','Menerima lalu membagi'], jawaban:1,
+    pembahasan:'Menolak gratifikasi adalah wujud integritas.' },
+  { id:'TKP36', kategori:'TKP', materi:'Adaptasi', level:'Sulit',
+    soal:'Kantor Anda menerapkan work from home. Sikap Anda ...',
+    opsi:['Mengeluh','Menyesuaikan diri dan tetap produktif','Tidak bekerja','Menunggu perintah','Mengabaikan'], jawaban:1,
+    pembahasan:'Adaptasi terhadap perubahan cara kerja.' },
+  { id:'TKP37', kategori:'TKP', materi:'Kerja Sama', level:'Sulit',
+    soal:'Tim Anda terdiri dari berbagai usia. Sikap Anda ...',
+    opsi:['Hanya bergaul dengan sebaya','Menghargai peran semua anggota','Mengabaikan yang lebih tua','Mengabaikan yang muda','Memilih-milih teman'], jawaban:1,
+    pembahasan:'Kerja sama yang baik menghargai peran semua anggota.' },
+  { id:'TKP38', kategori:'TKP', materi:'Pengambilan Keputusan', level:'Sulit',
+    soal:'Anda harus mengambil keputusan cepat dalam situasi darurat. Sikap Anda ...',
+    opsi:['Menunggu perintah','Mengambil keputusan berdasarkan prosedur dan data yang ada','Diam saja','Menyuruh orang lain','Menunda'], jawaban:1,
+    pembahasan:'Keputusan cepat dalam darurat tetap berdasarkan prosedur dan data.' },
+  { id:'TKP39', kategori:'TKP', materi:'Pelayanan Publik', level:'Sulit',
+    soal:'Seorang warga tidak mampu membutuhkan bantuan. Sikap Anda ...',
+    opsi:['Mengabaikan','Membantu sesuai prosedur dan mengarahkan ke layanan yang tepat','Menyuruh pulang','Menyalahkan','Membiarkan'], jawaban:1,
+    pembahasan:'Pelayanan publik harus inklusif dan sesuai prosedur.' },
+  { id:'TKP40', kategori:'TKP', materi:'Jejaring Kerja', level:'Sulit',
+    soal:'Anda menghadiri pertemuan lintas instansi. Sikap Anda ...',
+    opsi:['Diam saja','Aktif berdiskusi dan membangun relasi','Menyendiri','Mengabaikan','Meninggalkan ruangan'], jawaban:1,
+    pembahasan:'Aktif berdiskusi membangun jejaring kerja.' },
+  { id:'TKP41', kategori:'TKP', materi:'Sosial Budaya', level:'Sulit',
+    soal:'Anda bekerja dengan rekan yang memiliki kebiasaan berbeda. Sikap Anda ...',
+    opsi:['Menganggapnya aneh','Menghargai dan menyesuaikan','Menjauh','Mengkritik','Menyebarkan'], jawaban:1,
+    pembahasan:'Menghargai perbedaan adalah kompetensi sosial budaya.' },
+  { id:'TKP42', kategori:'TKP', materi:'Teknologi Informasi', level:'Sulit',
+    soal:'Anda menemukan celah keamanan pada sistem kantor. Sikap Anda ...',
+    opsi:['Membiarkan','Melaporkan kepada tim IT','Menyebarkan','Memanfaatkan','Mengabaikan'], jawaban:1,
+    pembahasan:'Melaporkan celah keamanan adalah tanggung jawab TI.' },
+  { id:'TKP43', kategori:'TKP', materi:'Profesionalisme', level:'Sulit',
+    soal:'Anda mendapat kritik dari atasan. Sikap Anda ...',
+    opsi:['Membela diri keras','Menerima dan memperbaiki diri','Marah','Diam saja','Menyalahkan orang lain'], jawaban:1,
+    pembahasan:'Menerima kritik dan memperbaiki diri adalah profesionalisme.' },
+  { id:'TKP44', kategori:'TKP', materi:'Integritas', level:'Sulit',
+    soal:'Anda melihat rekan menggunakan fasilitas kantor untuk kepentingan pribadi. Sikap Anda ...',
+    opsi:['Membiarkan','Mengingatkan dengan baik','Ikut menggunakan','Menyebarkan','Membiarkan saja'], jawaban:1,
+    pembahasan:'Mengingatkan dengan baik adalah wujud integritas.' },
+  { id:'TKP45', kategori:'TKP', materi:'Adaptasi', level:'Sulit',
+    soal:'Anda harus mempelajari keterampilan baru untuk pekerjaan. Sikap Anda ...',
+    opsi:['Menolak','Mempelajari dengan sungguh-sungguh','Menunggu pelatihan','Menyuruh orang lain','Mengabaikan'], jawaban:1,
+    pembahasan:'Adaptasi berarti mau mempelajari keterampilan baru.' }
 ];
 
 /* ============================================================
@@ -461,8 +768,8 @@ const bankSoal = [
    ============================================================ */
 const state = {
   page: 'dashboard',
-  simulasi: null,       // { questions, answers, flagged, current, startTime, duration, timerId }
-  latihan: null,        // { questions, current, answers }
+  simulasi: null,
+  latihan: null,
   history: JSON.parse(localStorage.getItem('cpns_history') || '[]')
 };
 
@@ -587,14 +894,17 @@ function renderDashboard(app) {
    HALAMAN SIMULASI (persiapan)
    ============================================================ */
 function renderSimulasiPage(app) {
+  const twk = bankSoal.filter(q => q.kategori === 'TWK').length;
+  const tiu = bankSoal.filter(q => q.kategori === 'TIU').length;
+  const tkp = bankSoal.filter(q => q.kategori === 'TKP').length;
   app.innerHTML = `
     <div class="card">
       <h2>Simulasi CAT SKD 2026</h2>
       <p class="muted">Simulasi ini terdiri dari 110 soal dengan durasi 100 menit. Pastikan Anda siap sebelum memulai.</p>
       <ul style="margin:14px 0 0 20px; color:var(--muted); font-size:.92rem;">
-        <li>TWK: 30 soal</li>
-        <li>TIU: 35 soal</li>
-        <li>TKP: 45 soal</li>
+        <li>TWK: ${twk} soal</li>
+        <li>TIU: ${tiu} soal</li>
+        <li>TKP: ${tkp} soal</li>
         <li>Durasi: 100 menit</li>
         <li>Navigasi nomor soal, tandai soal, auto-submit saat waktu habis</li>
       </ul>
@@ -602,29 +912,25 @@ function renderSimulasiPage(app) {
         <button class="btn" onclick="startSimulasi()">Mulai Simulasi</button>
         <button class="btn outline" onclick="navigate('dashboard')">Kembali</button>
       </div>
-      <p class="muted" style="margin-top:14px; font-size:.82rem;">Catatan: Bank soal contoh saat ini berisi ${bankSoal.length} soal. Untuk simulasi penuh 110 soal, tambahkan soal pada array bankSoal di kode.</p>
+      <p class="muted" style="margin-top:14px; font-size:.82rem;">Total bank soal: ${bankSoal.length} soal (TWK ${twk}, TIU ${tiu}, TKP ${tkp}).</p>
     </div>
   `;
 }
 
 /* ============================================================
-   MULAI SIMULASI
+   MULAI SIMULASI — menggunakan 110 soal langsung
    ============================================================ */
 function startSimulasi() {
-  // Ambil soal sesuai komposisi; jika bank kurang, ulangi soal agar tetap 110
   const twkBank = bankSoal.filter(q => q.kategori === 'TWK');
   const tiuBank = bankSoal.filter(q => q.kategori === 'TIU');
   const tkpBank = bankSoal.filter(q => q.kategori === 'TKP');
 
   function ambil(bank, n) {
-    if (bank.length === 0) return [];
     const hasil = [];
-    while (hasil.length < n) {
-      const shuffled = shuffle(bank);
-      for (const q of shuffled) {
-        if (hasil.length >= n) break;
-        hasil.push({...q, _uid: hasil.length + '-' + Math.random().toString(36).slice(2,7)});
-      }
+    const shuffled = shuffle(bank);
+    for (const q of shuffled) {
+      if (hasil.length >= n) break;
+      hasil.push({...q, _uid: hasil.length + '-' + Math.random().toString(36).slice(2,7)});
     }
     return hasil;
   }
@@ -635,7 +941,6 @@ function startSimulasi() {
     ...ambil(tkpBank, 45).map(q => ({...q, kategori:'TKP'}))
   ];
 
-  // Acak urutan? Simulasi CAT biasanya berurutan per kategori; kita biarkan berurutan.
   state.simulasi = {
     questions,
     answers: new Array(questions.length).fill(null),
@@ -743,29 +1048,21 @@ function renderQuizSimulasi(app) {
 
 function selectAnswer(qIndex, optIndex) {
   state.simulasi.answers[qIndex] = optIndex;
-  // update selected class
   $$('#options .option').forEach((el, i) => el.classList.toggle('selected', i === optIndex));
-  // update nav
   const navBtn = $$('#navGrid .nav-num')[qIndex];
   if (navBtn) navBtn.classList.add('answered');
-  // update counter
   const counter = $('.quiz-nav-panel div:last-child strong');
   if (counter) counter.textContent = state.simulasi.answers.filter(a => a !== null).length;
 }
-function goToSoal(i) {
-  state.simulasi.current = i;
-  render();
-}
+function goToSoal(i) { state.simulasi.current = i; render(); }
 function nextSoal() {
   if (state.simulasi.current < state.simulasi.questions.length - 1) {
-    state.simulasi.current++;
-    render();
+    state.simulasi.current++; render();
   }
 }
 function prevSoal() {
   if (state.simulasi.current > 0) {
-    state.simulasi.current--;
-    render();
+    state.simulasi.current--; render();
   }
 }
 function toggleFlag(i) {
@@ -790,7 +1087,6 @@ function finishSimulasi(auto) {
     return { ...q, userAns, isCorrect };
   });
 
-  // Skor sederhana: TWK & TIU benar=5, TKP benar=5 (bisa disesuaikan)
   const twk = detail.filter(d => d.kategori === 'TWK' && d.isCorrect).length * 5;
   const tiu = detail.filter(d => d.kategori === 'TIU' && d.isCorrect).length * 5;
   const tkp = detail.filter(d => d.kategori === 'TKP' && d.isCorrect).length * 5;
@@ -800,8 +1096,7 @@ function finishSimulasi(auto) {
 
   const entry = {
     date: new Date().toLocaleString('id-ID'),
-    total: totalNilai,
-    twk, tiu, tkp,
+    total: totalNilai, twk, tiu, tkp,
     benar, totalSoal: total, persen,
     waktu: formatTime(elapsed)
   };
@@ -817,7 +1112,6 @@ function renderResultSimulasi(app) {
   if (!sim || !sim.result) { navigate('dashboard'); return; }
   const r = sim.result;
 
-  // Rekomendasi materi dari soal yang salah
   const salahMateri = [...new Set(r.detail.filter(d => !d.isCorrect).map(d => d.materi))];
   const rekomendasi = salahMateri.length
     ? salahMateri.map(m => `<li>${m}</li>`).join('')
@@ -903,8 +1197,7 @@ function startLatihan(kategori) {
   state.latihan = {
     questions: soal,
     current: 0,
-    answers: new Array(soal.length).fill(null),
-    showExplanation: new Array(soal.length).fill(false)
+    answers: new Array(soal.length).fill(null)
   };
   state.page = 'quiz-latihan';
   render();
@@ -915,7 +1208,6 @@ function renderQuizLatihan(app) {
   if (!lat) { navigate('dashboard'); return; }
   const q = lat.questions[lat.current];
   const userAns = lat.answers[lat.current];
-  const showExp = lat.showExplanation[lat.current];
 
   app.innerHTML = `
     <div class="quiz-header">
@@ -937,13 +1229,13 @@ function renderQuizLatihan(app) {
       <div class="question-text">${q.soal}</div>
       <div class="options">
         ${q.opsi.map((opt, i) => {
-          let cls = 'option';
+          let style = '';
           if (userAns !== null) {
-            if (i === q.jawaban) cls += ' selected';
-            else if (i === userAns && i !== q.jawaban) cls += ' selected';
+            if (i === q.jawaban) style = 'border-color:var(--success); background:#dcfce7;';
+            else if (i === userAns) style = 'border-color:var(--danger); background:#fee2e2;';
           }
           return `
-            <label class="${cls}" style="${userAns !== null && i === q.jawaban ? 'border-color:var(--success); background:#dcfce7;' : ''} ${userAns !== null && i === userAns && i !== q.jawaban ? 'border-color:var(--danger); background:#fee2e2;' : ''}">
+            <label class="option" style="${style}">
               <input type="radio" name="opt" value="${i}" ${userAns === i ? 'checked' : ''} ${userAns !== null ? 'disabled' : ''} onchange="selectLatihan(${lat.current}, ${i})">
               <span class="letter">${String.fromCharCode(65+i)}.</span>
               <span>${opt}</span>
@@ -974,14 +1266,12 @@ function selectLatihan(qIndex, optIndex) {
 }
 function nextLatihan() {
   if (state.latihan.current < state.latihan.questions.length - 1) {
-    state.latihan.current++;
-    render();
+    state.latihan.current++; render();
   }
 }
 function prevLatihan() {
   if (state.latihan.current > 0) {
-    state.latihan.current--;
-    render();
+    state.latihan.current--; render();
   }
 }
 
